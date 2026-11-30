@@ -42,7 +42,7 @@ Needs to live near people (quiet)?
   ├─ yes → HP Z420/Z620 (workstation) or Dell T620. Not rack servers.
   └─ no  → Dell R720 / HPE DL380p Gen8 (BMC remote power, fan-wall cooling).
 Wants cheap big RAM (MoE offload, >24 GB models)?
-  └─ yes → Z620 / R720 (RDIMM). Z420 is limited to 64 GB ECC UDIMM.
+  └─ yes → Z620 / R720 (RDIMM). Z420 has 4 DIMM slots and, on a low-end CPU, takes ECC UDIMM only (RDIMM may work with higher-end CPUs [unverified]).
 Wants an open frame with standard parts?
   └─ yes → Supermicro X9DRi/X9DAi + ATX PSU + fan shroud.
 Pick the GPU:

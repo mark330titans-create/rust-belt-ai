@@ -10,7 +10,7 @@ Legend: ✅ validated by me · 🔶 community-validated · ❓ plausible, verify
 | | |
 |---|---|
 | **Price** | **$63** for a Z420 + Xeon E5-1620 + HP cooler + 4 GB [measured: what I paid] |
-| **RAM** | DDR3-1600 **ECC UDIMM** only, 8 slots, 64 GB max. **Not RDIMM, not non-ECC** [measured] |
+| **RAM** | **4 DIMM slots.** DDR3-1600 **ECC UDIMM** is what ran on my E5-1620 [measured]; non-ECC UDIMM did not boot [measured]. 32 GB with 4×8 GB sticks is what I run; 64 GB would need 4×16 GB sticks, which I have not sourced. Registered DIMMs may work on the Z420 with higher-end CPUs, but my CPU doesn't support them [unverified: check HP's memory table for your exact CPU] |
 | **GPU slots** | 2× true PCIe 3.0 x16 (slots 2 and 5) + x8 + x4 |
 | **4G decoding** | ✅ present; the Z-series is a community-proven Tesla P40 host, and the P100's BAR is smaller |
 | **Video** | ❌ none onboard. Needs a display card in slot 2 |

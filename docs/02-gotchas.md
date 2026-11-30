@@ -25,8 +25,8 @@ DDR3 comes in incompatible flavors. Buying "DDR3 1600" is not a spec.
 | Type | Works in | Notes |
 |---|---|---|
 | Non-ECC UDIMM | Consumer desktops | Cheap, plentiful; **does NOT boot in an HP Z420** [measured] |
-| **ECC UDIMM** | **HP Z420** (HP's table: unbuffered ECC only) | What I run. Matching 2Rx8 sticks. 64 GB max across 8 slots |
-| ECC RDIMM (registered) | **HP Z620/Z820**, Dell T3610/T7500/R720, most servers | Cheapest per GB; **not accepted by the Z420** |
+| **ECC UDIMM** | **HP Z420** with a low-end CPU like my E5-1620 | What I run: 4×8 GB matched 2Rx8 sticks in 4 slots (32 GB). Larger totals need larger sticks [measured for 4×8 GB] |
+| ECC RDIMM (registered) | **HP Z620/Z820**, Dell T3610/T7500/R720, most servers | Cheapest per GB. The Z420 *may* take RDIMM with a higher-end CPU; my E5-1620 does not, so I never tested it [unverified: confirm in HP's table for your CPU] |
 | LRDIMM | Some servers | Avoid unless the platform explicitly lists it |
 
 Rules:
@@ -34,7 +34,7 @@ Rules:
 - **Read the platform's official memory table** (HP calls it the *Maintenance & Service Guide*). Don't trust forum posts, and *especially* don't trust listing titles.
 - **Reusing RAM from another machine is a trap.** I assumed my old OptiPlex's non-ECC UDIMMs would carry over. They didn't boot. I also repeatedly evaluated a Dell T7500 as a chassis without noticing it takes registered ECC and my spare RAM was unbuffered non-ECC.
 - Seller listings are frequently wrong ("non-ECC / 1066 MHz" boilerplate on ECC-1600 sticks). Photograph-verify the label, or message the seller. Mine confirmed and corrected the ad.
-- Population order matters for quad-channel. On the Z420: slots 1→3→5→7→2→4→6→8.
+- Population order matters on quad-channel boards. Fill the platform manual's recommended order, and use a uniform matched set to get all channels. The Z420 has 4 slots, one per channel, so populate all four.
 - 1.35 V (PC3L) sticks generally work in 1.5 V platforms. [HP documents it for the Z420.]
 
 **Price reality (Sept 2026):** 4×8 GB ECC UDIMM matched ≈ **$33–75**; 8×8 GB ≈ $100–165; Z620-class 64 GB RDIMM ≈ $120–200 (as part of a machine); 4×32 GB RDIMM kits ≈ $140. These move; use them as a sanity band, not a quote.

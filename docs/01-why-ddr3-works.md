@@ -38,6 +38,18 @@ The moment weights spill to system RAM, you are limited by DDR3 speed *and* CPU 
 - **CPU-only or CPU-offload:** no AVX2 hurts. I have not benchmarked CPU-only inference on my Z420, so treat the CPU-side numbers below as community data. [unverified for E5 v1/v2]
 - **Practical rule:** don't pay a premium for AVX2 if you're buying a GPU host. Do insist on it if you plan to run models from RAM.
 
+### Why the CPU path is compute-bound, not bandwidth-bound
+
+A reader (a Reddit commenter who has built an inference engine) put this better than my first draft, so it's here as a community point [community]:
+
+- On E5 v1/v2 the limit for CPU inference is **compute**, because there is no AVX2. Bandwidth is not the first wall.
+- The arithmetic checks out: DDR3-1333 is about 10.7 GB/s per channel, so quad-channel is about 43 GB/s per socket and a dual-socket box is about 85 GB/s on paper, which is more than a PCIe 3.0 x16 link (about 16 GB/s). On paper that is respectable.
+- **Dual-socket caveat [community, unmeasured by me]:** memory is split across NUMA nodes, and llama.cpp does not place data well by default, so the real number is usually well below the paper one.
+- **The iGPU trap:** only dual-channel consumer chips have an integrated GPU. Consumer gives you an iGPU but half the channels; enterprise gives you the channels but no iGPU (and no AVX2 at this generation). Either way you lose something.
+- llama.cpp has AVX-only code paths, so CPU inference *runs* on these chips. It is slower, and I have not measured how much on E5 v1/v2.
+
+I have not benchmarked CPU-only inference on this class of CPU. If you have (AVX-only build, thread count, NUMA settings), a [build report](../templates/build-report.md) is welcome.
+
 ## CPU-only reality check
 
 From a community benchmark thread on CPU-only inference [community]:
