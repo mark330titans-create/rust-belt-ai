@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#14110f;color:#f1ebe3;font-family:"DejaVu Sans","Helvetica Neue",Arial,sans-serif;padding:64px 70px;position:relative;overflow:hidden}
+.bar{position:absolute;left:0;top:0;width:14px;height:100%;background:#c8501e}
+.kick{font-size:20px;letter-spacing:4px;color:#c8501e;font-weight:700}
+h1{font-size:76px;line-height:1.02;margin:14px 0 14px;font-weight:800;letter-spacing:-2px}
+.sub{font-size:28px;color:#cfc6ba;line-height:1.3;max-width:900px}
+.sub b{color:#fff}
+.sec{margin-top:34px}
+.lbl{font-size:18px;letter-spacing:3px;color:#b5ab9e;font-weight:700;margin-bottom:16px}
+.row{display:flex;align-items:center;margin:11px 0;font-size:22px}
+.row .n{width:300px;color:#e4dccf}
+.row .b{height:30px;background:#c8501e;border-radius:3px}
+.row .b.g{background:#4a443d}
+.row .v{margin-left:14px;font-weight:700;color:#fff}
+.cost{display:flex;gap:14px;margin-top:6px}
+.cell{flex:1;background:#1f1b18;border:1px solid #352f2a;padding:20px 18px;border-radius:6px}
+.cell .p{font-size:44px;font-weight:800;color:#fff}
+.cell .t{font-size:18px;color:#bdb3a6;margin-top:6px;line-height:1.25}
+.cell.tot{background:#c8501e;border-color:#c8501e}.cell.tot .t{color:#ffe4d6}
+.two{display:flex;gap:20px}
+.big{flex:1;background:#1f1b18;border:1px solid #352f2a;border-radius:6px;padding:22px}
+.big .p{font-size:70px;font-weight:800;line-height:1}
+.big .t{font-size:20px;color:#bdb3a6;margin-top:8px;line-height:1.25}
+.warn{font-size:23px;line-height:1.35;color:#e4dccf;border-left:5px solid #c8501e;padding-left:18px}
+.foot{position:absolute;left:70px;right:70px;bottom:36px;display:flex;justify-content:space-between;font-size:20px;color:#b5ab9e}
+.foot b{color:#fff}
+.tag{font-size:15px;color:#a39a8d;margin-top:10px}
+</style></head><body><div class="bar"></div>
+<div class="kick">FIELD GUIDE · OPEN SOURCE</div>
+<h1>Local AI on a<br>$210 pile of<br>old servers.</h1>
+<div class="sub">12-year-old DDR3 Xeon + a used <b>Tesla P100</b>. Runs a <b>35B&#8209;parameter model at ~45 tokens/sec</b>. Real build, mistakes included.</div>
+
+<div class="sec"><div class="lbl">WHAT I ACTUALLY PAID</div>
+<div class="cost">
+<div class="cell"><div class="p">$63</div><div class="t">HP Z420 + Xeon + cooler</div></div>
+<div class="cell"><div class="p">~$80</div><div class="t">Tesla P100, 16 GB HBM2</div></div>
+<div class="cell"><div class="p">$33</div><div class="t">32 GB ECC RAM</div></div>
+<div class="cell"><div class="p">~$30</div><div class="t">Adapter, fan, shroud</div></div>
+<div class="cell tot"><div class="p">~$210</div><div class="t">Total, reusing a PSU and display card I owned</div></div>
+</div></div>
+
+<div class="sec"><div class="lbl">WHY THE OLD CPU / RAM DOESN'T MATTER: MEMORY BANDWIDTH, GB/s</div>
+<div class="row"><div class="n">Tesla P100 (HBM2)</div><div class="b" style="width:440px"></div><div class="v">~730</div></div>
+<div class="row"><div class="n">DDR4-2400 quad-ch</div><div class="b g" style="width:46px"></div><div class="v">~77</div></div>
+<div class="row"><div class="n">DDR3-1600 dual-ch</div><div class="b g" style="width:15px"></div><div class="v">~25</div></div>
+<div class="tag">Theoretical peaks. Keep the whole model in VRAM and the host RAM generation barely matters.</div></div>
+
+<div class="sec"><div class="two">
+<div class="big"><div class="p" style="color:#e8733a">~45</div><div class="t">tokens/sec: 35B mixture-of-experts model (~3B active) [measured]</div></div>
+<div class="big"><div class="p" style="color:#8a8176">~10</div><div class="t">tokens/sec: dense 27B on the same rig [measured]</div></div>
+</div></div>
+
+<div class="sec"><div class="warn">The hard part isn't speed. It's whether the machine <b>boots</b>: Above-4G decoding, ECC vs non-ECC RAM, proprietary power pinouts, no video out, passive-card cooling. The repo maps every trap.</div></div>
+
+<div class="foot"><div><b>RUST BELT AI</b> · MIT · agent-readable</div><div>github.com/mark330titans-create/rust-belt-ai</div></div>
+</body></html>
