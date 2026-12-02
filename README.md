@@ -62,6 +62,7 @@ Details: [candidate hardware](docs/03-candidate-hardware.md) · [GPUs](docs/04-g
 | [08 — Power, cooling, ops](docs/08-power-cooling-ops.md) | Running costs, thermals, sleep/wake patterns |
 | [09 — Mistakes](docs/09-mistakes.md) | Things I got wrong so you don't |
 | [10 — Patch log: dp4a for P100](docs/10-patches-dp4a-sm60.md) | Tested community patch, measured gains, mainline-vs-TurboQuant warning. Quality check pending |
+| [11 — Patch stack harvest](docs/11-patch-stack-harvest.md) | Full P100 patch port: +100% prefill measured, quality cost documented, reproducible in `bench/` |
 | [Buyer checklist](checklists/buyer-checklist.md) | One page to run before you click "Buy It Now" |
 | [Contributing](CONTRIBUTING.md) | How to submit your own build and benchmarks |
 

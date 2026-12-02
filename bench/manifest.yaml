@@ -1,0 +1,98 @@
+# Patch stack manifest — single source of truth for the P100 patch-stack build.
+#
+# status: candidate | confirmed-solo | rejected | superseded | deferred
+# target: p100 (sm_60) | pool (sm_60+sm_61, 1070 needs DP4A kernels)
+# License gate: only MIT-licensed patch files are vendored here. Unlicensed
+# patches are referenced by pinned URL and fetched at build time — never committed.
+
+base:
+  repo: https://github.com/ggml-org/llama.cpp
+  commit: 94f3af3d0
+  license: MIT
+  build_flags: 'CUDA_ARCH="60;61"'
+  notes: >
+    Newer mainline than the serving TurboQuant fork. Measured 1.7-2x faster
+    prefill than TurboQuant on Gemma-26B MoE solo before any patches.
+
+patches:
+  - id: qr0n-0001
+    upstream: https://github.com/qr0n/p100-llama-cpp
+    upstream_commit: dc5c644
+    file: patches/qr0n/0001-CUDA-don-t-recompute-the-q8_1-block-sum-per-row-in-Q.patch
+    license: MIT
+    status: confirmed-solo
+    target: p100
+    port: clean
+  - id: qr0n-0002
+    upstream: https://github.com/qr0n/p100-llama-cpp
+    upstream_commit: dc5c644
+    file: patches/qr0n/0002-CUDA-add-a-GP100-MMVQ-parameter-table-several-rows-p.patch
+    license: MIT
+    status: confirmed-solo
+    target: p100
+    port: merged-with-upstream-ORIN-additions
+    notes: keeps upstream's mmvq_two_rows_ncols1 helper and the ORIN table id
+  - id: qr0n-0003
+    upstream: https://github.com/qr0n/p100-llama-cpp
+    upstream_commit: dc5c644
+    file: patches/qr0n/0003-CUDA-enable-the-internal-AllReduce-on-Pascal.patch
+    license: MIT
+    status: confirmed-solo
+    target: pool
+    port: 3way (clock64 spin backoff kept, upstream NO_DEVICE_CODE dropped)
+  - id: qr0n-0007
+    upstream: https://github.com/qr0n/p100-llama-cpp
+    upstream_commit: dc5c644
+    file: patches/qr0n/0007-CUDA-GP100-sm_60-fp16-matrix-vector-path-for-batch-1-8.patch
+    license: MIT
+    status: confirmed-solo
+    target: p100
+    port: hand-merged (upstream moved the fusion gating to cc < VOLTA)
+    notes: creates mmvq-gp100.cu; the fp16 path is MORE accurate than stock int8 (KLD improves)
+  - id: qr0n-0008
+    upstream: https://github.com/qr0n/p100-llama-cpp
+    upstream_commit: dc5c644
+    file: patches/qr0n/0008-CUDA-GP100-Q8_0-IQ4_NL-MMVQ-split-K-over-the-block-s.patch
+    license: MIT
+    status: confirmed-solo
+    target: p100
+    port: clean
+  - id: qr0n-0014
+    upstream: https://github.com/qr0n/p100-llama-cpp
+    upstream_commit: dc5c644
+    file: patches/qr0n/0014-llama-clear-recurrent-states-with-fill-not-scale-by-.patch
+    license: MIT
+    status: confirmed-solo
+    target: both
+    port: 3way clean
+  - id: qr0n-0017
+    upstream: https://github.com/qr0n/p100-llama-cpp
+    upstream_commit: dc5c644
+    file: patches/qr0n/0017-CUDA-GP100-MMVQ-size-the-uncached-activation-buffer-.patch
+    license: MIT
+    status: confirmed-solo
+    target: p100
+    port: clean
+  - id: strata-dp4a
+    upstream: https://raw.githubusercontent.com/zzzprojectpage/P100-Strata-Special-Kernels/main/inkling2/llama.cpp-sm60-xmad-dp4a.patch
+    sha256_prefix: dabcba281ed609e2
+    license: NONE (unlicensed — linked, never vendored)
+    status: confirmed-solo
+    target: p100
+    port: exact-match replace, ONE occurrence, body hash c3ccdd9458b9bfeaad47d427be6307fc452d4a33c0a16b3967fa065cbb46b66a
+    notes: PRMT+XMAD fallback for __dp4a on sm_60; bit-exact; MoE prefill +12-13% on mainline
+  - id: qr0n-0005
+    status: superseded
+    notes: upstream ships its own vec4 convert_unary path at 94f3af3d0
+  - id: qr0n-0009
+    status: superseded
+    notes: upstream absorbed cols_per_warp=4 + in-place recurrent-state plumbing
+  - id: qr0n-0015
+    status: obsolete
+    notes: upstream deleted fattn-gemm.cu
+  - id: qr0n-0010-0012-0016-0018
+    status: deferred
+    notes: >
+      pre-Volta FA tile patches exceed the sm_61 48KB shared-memory limit on the
+      dkq256 tile (62KB needed); 0011/0016/0018 are batched/speculative-decode
+      paths the bench does not exercise at --parallel 1. Revisit with a tile fix.
