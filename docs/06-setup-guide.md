@@ -52,6 +52,8 @@ Use a build with the **sm_60 fix** (the P100 only; the 1070/P40 don't need it).
 | **PXA** (fork of ik_llama.cpp) | Built specifically for P100/V100/1080 Ti. Prebuilt tarball or container. Reported +61 % prefill over mainline on 2×P100 [community] |
 | Mainline llama.cpp / vanilla Ollama | ❌ for the P100 until upstream merges the carve-out (issue #25593) |
 
+Optional patch for MoE models on the P100: see [10 — Patch log (dp4a)](10-patches-dp4a-sm60.md). Gain on the safe build is small (~2–3% decode).
+
 Build:
 
 ```bash
