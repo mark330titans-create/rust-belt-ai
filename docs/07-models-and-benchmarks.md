@@ -4,18 +4,18 @@ All numbers are from a **P100 16 GB + GTX 1070 8 GB pool**, llama.cpp-based serv
 
 ## Measured roster
 
-| Model class | Quant / size | Context | Placement | Speed (t/s) | Notes |
+| Model (HF repo) | Quant / size | Context | Placement | Speed (t/s) | Notes |
 |---|---|---|---|---|---|
-| 35B MoE (~3B active) "A" | Q4_K_M, 21.7 GB | 96K | both cards | **~45.8** | Daily driver; *failed* a multi-file coding task (below); one 502 on a real request, unverified since |
-| 35B MoE "B" | UD-Q3_K_XL, 16.9 GB | 96K | both | **~42.8** | Best repo-reader in my tests; tools OK |
-| 35B MoE "coder" | UD-IQ4_XS, 17.7 GB | 32K | both | **~41.2** | Coding quality unmeasured |
-| 30B-A3B MoE | Q4_K_M, ~18 GB | | both | **46.7** | First pooled run; 49/49 layers on GPU, 0 CPU fallback |
-| 27B dense | UD-Q4_K_XL, 17.6 GB | 32K | both | **~10.6** | Dense = slow on this class |
-| 14B dense | Q4_K_M, 8.4 GB | 32K | P100 solo | ~22 | |
-| 12B dense | Q6_K, 9.8 GB | 32K | P100 solo | ~17 | |
-| 9B (+vision) | Q5_K_M, 6.2 GB | **192K** | P100 solo | ~32 | Large-context reader |
-| 9B | Q4_K_M, 5.7 GB | 32K | P100 solo | ~33 | |
-| 8B reasoning | Q4_K_M, 4.9 GB | 32K | P100 solo | ~36 | **Does not call tools; fabricates answers. Never route agentic jobs to it.** |
+| [Ornith-1.5-35B-A3B](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF) | Q4_K_M, 21.7 GB | 96K | both cards | **~45.8** | Daily driver; *failed* a multi-file coding task (below); one 502 on a real request, unverified since |
+| [Qwen3.6-35B-A3B](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF) | UD-Q3_K_XL, 16.9 GB | 96K | both | **~42.8** | Best repo-reader in my tests; tools OK |
+| [Tiel-Coder-35B-A3B](https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF) | UD-IQ4_XS, 17.7 GB | 32K | both | **~41.2** | Coding quality unmeasured (later lost its seat to Gemma-4-26B, see [12](12-model-shelf.md)) |
+| [Qwen3-Coder-30B-A3B-Instruct](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF) | Q4_K_M, ~18 GB | | both | **46.7** | First pooled run; 49/49 layers on GPU, 0 CPU fallback |
+| [Qwen3.8-27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) | UD-Q4_K_XL, 17.6 GB | 32K | both | **~10.6** | Dense = slow on this class; pulled from the shelf for it |
+| [Qwen3-14B](https://huggingface.co/unsloth/Qwen3-14B-GGUF) | Q4_K_M, 8.4 GB | 32K | P100 solo | ~22 | |
+| [Gemma-4-12B-it](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF) | Q6_K, 9.8 GB | 32K | P100 solo | ~17 | |
+| [Ornith-1.5-9B](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF) | Q5_K_M, 6.2 GB | **192K** | P100 solo | ~32 | Large-context reader, vision projector |
+| [Qwen3.5-9B](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF) | Q4_K_M, 5.7 GB | 32K | P100 solo | ~33 | |
+| [DeepSeek-R1-8B](https://huggingface.co/models?search=DeepSeek-R1-Distill) (distill) | Q4_K_M, 4.9 GB | 32K | P100 solo | ~36 | **Does not call tools; fabricates answers. Never route agentic jobs to it.** Exact distill variant pulled 2026-10 not recorded [unverified] |
 
 **Prompt-processing (prefill)** on the 35B MoE measured 77–140 t/s for short prompts. Expect long prompts to be slow; see community numbers below.
 
