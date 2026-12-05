@@ -96,3 +96,19 @@ patches:
       pre-Volta FA tile patches exceed the sm_61 48KB shared-memory limit on the
       dkq256 tile (62KB needed); 0011/0016/0018 are batched/speculative-decode
       paths the bench does not exercise at --parallel 1. Revisit with a tile fix.
+
+# ---- Whole-fork builds (not patch files): MIT, so permitted; built pinned, never vendored (12k-commit tree).
+forks:
+  - id: kmic-p100-optimizations
+    upstream: https://github.com/Kmic-68/llama.cpp
+    branch: p100-optimizations
+    upstream_commit: 2db901e8d8b93f74033bf334b3086aa1b572782b
+    license: MIT
+    status: candidate-solo   # speed measured, quality gate (perplexity + codebench) NOT yet run
+    target: p100             # sm_60-only build; cannot include sm_61, so never the pool
+    build: build-kmic.sh
+    receipt: receipts/2026-12-05-kmic-fork-solo-abab.md
+    credit: Kmic-68 (Kaden)
+    notes: >
+      +24% decode / +6% prefill vs mainline+dp4a on Gemma-26B MoE, P100 solo [measured].
+      Author's dense-27B two-P100 numbers not reproduced. Fork-only env vars (P2P, pre-Volta graphs) unused.

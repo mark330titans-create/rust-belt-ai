@@ -66,8 +66,23 @@ Details: [candidate hardware](docs/03-candidate-hardware.md) · [GPUs](docs/04-g
 | [12 — The model shelf](docs/12-model-shelf.md) | Every model the bench runs: sizes, roles, measured speeds, codebench scoreboard |
 | [13 — Qwen4-35B-A3B](docs/13-qwen4-35b-a3b.md) | New-architecture 35B MoE on the 24 GB pool: side-build recipe, three layouts, context ladder to 262k, retrieval bench vs the incumbent, the output-cap lesson |
 | [14 — What Qwen4 built](docs/14-qwen4-build-tests.md) | Two one-shot builds (a Tetris-style game and a status board), both published, with an independent browser test of each and the bugs I found |
+| [15 — Kmic-68's P100 fork](docs/15-kmic-p100-fork.md) | What a tuned two-P100 fork offers a P100 + GTX 1070 bench: what can't carry over (sm_60-only), what can (+24% decode solo, measured), what's unchecked (quality) |
 | [Buyer checklist](checklists/buyer-checklist.md) | One page to run before you click "Buy It Now" |
 | [Contributing](CONTRIBUTING.md) | How to submit your own build and benchmarks |
+
+## Credits
+
+This bench stands on other people's published work. Where I adapted it, it is pinned, licensed,
+and named here:
+
+- **[Kmic-68](https://github.com/Kmic-68/llama.cpp)** (Kaden) — the `p100-optimizations` llama.cpp fork
+  (MIT): Pascal-specific CUDA kernels, MoE paths, and the measurement discipline in its docs. See
+  [chapter 15](docs/15-kmic-p100-fork.md) and [`bench/build-kmic.sh`](bench/build-kmic.sh).
+- **[qr0n](https://github.com/qr0n/p100-llama-cpp)** — the p100-llama-cpp patch series (MIT), vendored
+  in [`bench/patches/qr0n/`](bench/patches/qr0n/). See [chapter 11](docs/11-patch-stack-harvest.md).
+- **ggml-org/llama.cpp** — the upstream everything above builds on (MIT).
+
+If I used your work and mis-described it, open an issue and I will fix it.
 
 ## Contributing
 
