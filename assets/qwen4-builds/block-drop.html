@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Block Drop — Falling-Block Puzzle</title>
+<style>
+  /* ============================================================
+     THEME & LAYOUT
+     Clean dark UI. Uses CSS variables so the palette is easy to
+     tweak in one place. Everything is self-contained (no assets).
+     ============================================================ */
+  :root {
+    --bg:        #0d1117;   /* page background        */
+    --panel:     #161b22;   /* side panels / cards    */
+    --panel-2:   #1f2630;   /* inner wells            */
+    --border:    #2d333b;   /* subtle borders         */
+    --text:      #e6edf3;   /* primary text           */
+    --muted:     #8b949e;   /* secondary text         */
+    --accent:    #58a6ff;   /* highlight / buttons    */
+    --accent-2:  #1f6feb;   /* pressed / active       */
+    --grid:      #21262d;   /* empty cell fill        */
+    --grid-line: #1b2027;   /* grid lines             */
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  /* App wrapper centers everything and stacks on small screens. */
+  .app {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .game-shell {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+  }
+
+  /* ---------- Board column ---------- */
+  .board-wrap { position: relative; }
+
+  canvas#board {
+    display: block;
+    background: var(--grid);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  /* Overlays (pause / game over) sit on top of the board. */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: none;                 /* toggled via JS */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(13,17,23,0.82);
+    border-radius: 8px;
+    text-align: center;
+    padding: 16px;
+  }
+  .overlay.show { display: flex; }
+  .overlay h2 { margin: 0; font-size: 1.4rem; letter-spacing: .5px; }
+  .overlay p  { margin: 0; color: var(--muted); font-size: .9rem; }
+
+  /* ---------- Side column ---------- */
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 160px;
+  }
+
+  .card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: .72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  canvas#next {
+    display: block;
+    margin: 0 auto;
+    background: var(--grid);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #232c38;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .12s ease, transform .05s ease;
+  }
+  .btn:hover  { background: #2b3644; }
+  .btn:active { transform: translateY(1px); background: var(--accent-2); }
+  .btn.primary { background: var(--accent-2); border-color: var(--accent-2); }
+  .btn.primary:hover { background: var(--accent); }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .controls-grid .btn { padding: 12px 0; font-size: 1rem; }
+  /* Position touch buttons to mirror a d-pad. */
+  #btn-left  { grid-column: 1; grid-row: 2; }
+  #btn-down  { grid-column: 2; grid-row: 2; }
+  #btn-right { grid-column: 3; grid-row: 2; }
+  #btn-rot   { grid-column: 2; grid-row: 1; }
+  #btn-drop  { grid-column: 1 / span 3; grid-row: 3; }
+
+  .row { display: flex; gap: 8px; }
+  .row .btn { flex: 1; }
+
+  /* ---------- Help text ---------- */
+  .help {
+    font-size: .74rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .help kbd {
+    display: inline-block;
+    background: #232c38;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 5px;
+    font-family: inherit;
+    font-size: .72rem;
+    color: var(--text);
+  }
+
+  /* ---------- Responsive: stack side under board on narrow ---------- */
+  @media (max-width: 560px) {
+    .game-shell { flex-direction: column; align-items: center; }
+    .side { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .side .card { flex: 1 1 140px; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="game-shell">
+
+      <!-- ===================== BOARD ===================== -->
+      <div class="board-wrap">
+        <canvas id="board" width="300" height="600"></canvas>
+
+        <!-- Pause overlay -->
+        <div class="overlay" id="pauseOverlay">
+          <h2>Paused</h2>
+          <p>Press <strong>P</strong> or the Pause button to resume.</p>
+        </div>
+
+        <!-- Game over overlay -->
+        <div class="overlay" id="overOverlay">
+          <h2>Game Over</h2>
+          <p id="finalScoreLine">Final score: 0</p>
+          <button class="btn primary" id="btnRestartOver">Play Again</button>
+        </div>
+
+        <!-- Start overlay -->
+        <div class="overlay show" id="startOverlay">
+          <h2>Block Drop</h2>
+          <p>Clear lines. Don't stack to the top.</p>
+          <button class="btn primary" id="btnStart">Start Game</button>
+        </div>
+      </div>
+
+      <!-- ===================== SIDE PANEL ===================== -->
+      <div class="side">
+
+        <div class="card">
+          <h3>Score</h3>
+          <div class="stat-value" id="score">0</div>
+        </div>
+
+        <div class="card">
+          <h3>Level</h3>
+          <div class="stat-value" id="level">1</div>
+        </div>
+
+        <div class="card">
+          <h3>Lines</h3>
+          <div class="stat-value" id="lines">0</div>
+        </div>
+
+        <div class="card">
+          <h3>Next</h3>
+          <canvas id="next" width="120" height="120"></canvas>
+        </div>
+
+        <div class="card">
+          <h3>Controls</h3>
+          <div class="controls-grid">
+            <button class="btn" id="btn-rot" title="Rotate">&#8635;</button>
+            <button class="btn" id="btn-left" title="Move left">&#9664;</button>
+            <button class="btn" id="btn-down" title="Soft drop">&#9660;</button>
+            <button class="btn" id="btn-right" title="Move right">&#9654;</button>
+            <button class="btn" id="btn-drop" title="Hard drop">HARD DROP</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="btnPause">Pause</button>
+          <button class="btn" id="btnRestart">Restart</button>
+        </div>
+
+        <div class="card help">
+          <div><kbd>&larr;</kbd> <kbd>&rarr;</kbd> move &nbsp; <kbd>&uarr;</kbd> rotate</div>
+          <div><kbd>&darr;</kbd> soft drop &nbsp; <kbd>Space</kbd> hard drop</div>
+          <div><kbd>P</kbd> pause</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+"use strict";
+/* ================================================================
+   BLOCK DROP — a self-contained Tetris-style falling-block game.
+   No external libraries or assets. Pure canvas + DOM.
+   ================================================================ */
+
+/* ---------------- Constants & configuration ---------------- */
+const COLS = 10;          // board width in cells
+const ROWS = 20;          // board height in cells
+const CELL = 30;          // pixel size of one cell on the board canvas
+
+// Scoring table (classic Nintendo-style) multiplied by current level.
+const LINE_SCORES = [0, 100, 300, 500, 800];
+
+// Base drop interval in milliseconds at level 1; it shrinks per level.
+const BASE_DROP_MS = 800;
+const MIN_DROP_MS  = 80;
+
+/* ---------------- Tetromino definitions ----------------
+   Each piece is stored as an array of rotation states. Each state
+   is a 2D grid of 0/1. This makes rotation trivial (swap states)
+   and collision detection uniform (check the 1-cells).
+   Colors are assigned per piece for clear visual distinction.
+---------------------------------------------------------- */
+const PIECES = {
+  I: {
+    color: "#22d3ee", // cyan
+    shapes: [
+      [[0,0,0,0],
+       [1,1,1,1],
+       [0,0,0,0],
+       [0,0,0,0]],
+      [[0,0,1,0],
+       [0,0,1,0],
+       [0,0,1,0],
+       [0,0,1,0]],
+      [[0,0,0,0],
+       [0,0,0,0],
+       [1,1,1,1],
+       [0,0,0,0]],
+      [[0,1,0,0],
+       [0,1,0,0],
+       [0,1,0,0],
+       [0,1,0,0]]
+    ]
+  },
+  O: {
+    color: "#facc15", // yellow
+    shapes: [
+      [[1,1],
+       [1,1]],
+      [[1,1],
+       [1,1]],
+      [[1,1],
+       [1,1]],
+      [[1,1],
+       [1,1]]
+    ]
+  },
+  T: {
+    color: "#a855f7", // purple
+    shapes: [
+      [[0,1,0],
+       [1,1,1],
+       [0,0,0]],
+      [[0,1,0],
+       [0,1,1],
+       [0,1,0]],
+      [[0,0,0],
+       [1,1,1],
+       [0,1,0]],
+      [[0,1,0],
+       [1,1,0],
+       [0,1,0]]
+    ]
+  },
+  S: {
+    color: "#22c55e", // green
+    shapes: [
+      [[0,1,1],
+       [1,1,0],
+       [0,0,0]],
+      [[0,1,0],
+       [0,1,1],
+       [0,0,1]],
+      [[0,0,0],
+       [0,1,1],
+       [1,1,0]],
+      [[1,0,0],
+       [1,1,0],
+       [0,1,0]]
+    ]
+  },
+  Z: {
+    color: "#ef4444", // red
+    shapes: [
+      [[1,1,0],
+       [0,1,1],
+       [0,0,0]],
+      [[0,0,1],
+       [0,1,1],
+       [0,1,0]],
+      [[0,0,0],
+       [1,1,0],
+       [0,1,1]],
+      [[0,1,0],
+       [1,1,0],
+       [1,0,0]]
+    ]
+  },
+  J: {
+    color: "#3b82f6", // blue
+    shapes: [
+      [[1,0,0],
+       [1,1,1],
+       [0,0,0]],
+      [[0,1,1],
+       [0,1,0],
+       [0,1,0]],
+      [[0,0,0],
+       [1,1,1],
+       [0,0,1]],
+      [[0,1,0],
+       [0,1,0],
+       [1,1,0]]
+    ]
+  },
+  L: {
+    color: "#f97316", // orange
+    shapes: [
+      [[0,0,1],
+       [1,1,1],
+       [0,0,0]],
+      [[0,1,0],
+       [0,1,0],
+       [0,1,1]],
+      [[0,0,0],
+       [1,1,1],
+       [1,0,0]],
+      [[1,1,0],
+       [0,1,0],
+       [0,1,0]]
+    ]
+  }
+};
+const PIECE_KEYS = Object.keys(PIECES);
+
+/* ---------------- DOM references ---------------- */
+const boardCanvas = document.getElementById("board");
+const boardCtx    = boardCanvas.getContext("2d");
+const nextCanvas  = document.getElementById("next");
+const nextCtx     = nextCanvas.getContext("2d");
+
+const scoreEl   = document.getElementById("score");
+const levelEl   = document.getElementById("level");
+const linesEl   = document.getElementById("lines");
+
+const startOverlay = document.getElementById("startOverlay");
+const pauseOverlay = document.getElementById("pauseOverlay");
+const overOverlay  = document.getElementById("overOverlay");
+const finalScoreLine = document.getElementById("finalScoreLine");
+
+/* ---------------- Game state ---------------- */
+let grid;                 // 2D array: 0 = empty, else color string
+let current;              // { key, shapeIndex, x, y } active piece
+let nextKey;              // key of the upcoming piece
+let score, level, lines;
+let dropInterval;         // current ms between automatic drops
+let dropTimer;            // ms accumulated since last drop
+let lastTime;             // timestamp of previous frame
+let running;              // true while actively playing
+let paused;               // true while paused
+let gameOver;             // true when the game has ended
+let rafId;                // requestAnimationFrame handle
+
+/* ---------------- Helpers ---------------- */
+
+// Build an empty COLS x ROWS grid filled with 0.
+function createGrid() {
+  const g = new Array(ROWS);
+  for (let r = 0; r < ROWS; r++) g[r] = new Array(COLS).fill(0);
+  return g;
+}
+
+// Return a random piece key.
+function randomPieceKey() {
+  return PIECE_KEYS[Math.floor(Math.random() * PIECE_KEYS.length)];
+}
+
+// Get the current shape matrix for the active piece.
+function currentShape() {
+  return PIECES[current.key].shapes[current.shapeIndex];
+}
+
+/* ---------------- Piece spawning ---------------- */
+
+// Create a new active piece at the top-center of the board.
+function spawnPiece() {
+  const key = nextKey;                 // the queued piece becomes active
+  nextKey = randomPieceKey();          // roll the following piece
+  const piece = {
+    key,
+    shapeIndex: 0,
+    x: Math.floor((COLS - PIECES[key].shapes[0].length) / 2), // center horizontally
+    y: 0
+  };
+  current = piece;
+
+  // Collision on spawn means the stack reached the top -> game over.
+  if (collides(current.key, current.shapeIndex, current.x, current.y)) {
+    endGame();
+  }
+  drawNext();
+}
+
+/* ---------------- Collision detection ----------------
+   Checks whether placing the given shape at (px, py) would overlap
+   a filled cell or leave the board boundaries. Returns true if the
+   placement is invalid.
+------------------------------------------------------ */
+function collides(key, shapeIndex, px, py) {
+  const shape = PIECES[key].shapes[shapeIndex];
+  for (let r = 0; r < shape.length; r++) {
+    for (let c = 0; c < shape[r].length; c++) {
+      if (!shape[r][c]) continue;          // empty cell in the matrix
+      const nx = px + c;
+      const ny = py + r;
+      // Out of bounds horizontally or above the top is allowed only
+      // while fully above; below bottom or side overlap is a collision.
+      if (nx < 0 || nx >= COLS) return true;
+      if (ny >= ROWS) return true;
+      if (ny >= 0 && grid[ny][nx] !== 0) return true;
+    }
+  }
+  return false;
+}
+
+/* ---------------- Movement actions ---------------- */
+
+// Move the active piece horizontally by dx (-1 left, +1 right).
+function move(dx) {
+  if (!canAct()) return;
+  if (!collides(current.key, current.shapeIndex, current.x + dx, current.y)) {
+    current.x += dx;
+  }
+}
+
+// Rotate: advance the rotation state, with simple wall-kick offsets.
+function rotate() {
+  if (!canAct()) return;
+  const nextIndex = (current.shapeIndex + 1) % 4;
+  // Try the piece in place, then nudge it left/right so rotations near
+  // walls still work. This is a lightweight kick, not full SRS.
+  const kicks = [0, -1, 1, -2, 2];
+  for (const kick of kicks) {
+    if (!collides(current.key, nextIndex, current.x + kick, current.y)) {
+      current.shapeIndex = nextIndex;
+      current.x += kick;
+      return;
+    }
+  }
+}
+
+// Soft drop: move down one row; award a small point. Locks if blocked.
+function softDrop() {
+  if (!canAct()) return;
+  if (!collides(current.key, current.shapeIndex, current.x, current.y + 1)) {
+    current.y += 1;
+    score += 1;                 // soft-drop bonus
+    updateHUD();
+  } else {
+    lockPiece();
+  }
+}
+
+// Hard drop: instantly slam the piece to the lowest valid position.
+function hardDrop() {
+  if (!canAct()) return;
+  let dist = 0;
+  while (!collides(current.key, current.shapeIndex, current.x, current.y + 1)) {
+    current.y += 1;
+    dist++;
+  }
+  score += dist * 2;            // hard-drop bonus (2 per cell)
+  updateHUD();
+  lockPiece();
+}
+
+// Whether input actions are allowed right now.
+function canAct() {
+  return running && !paused && !gameOver;
+}
+
+/* ---------------- Locking & line clearing ---------------- */
+
+// Fuse the active piece into the grid, clear full lines, level up.
+function lockPiece() {
+  const shape = currentShape();
+  const color = PIECES[current.key].color;
+  for (let r = 0; r < shape.length; r++) {
+    for (let c = 0; c < shape[r].length; c++) {
+      if (!shape[r][c]) continue;
+      const gx = current.x + c;
+      const gy = current.y + r;
+      if (gy >= 0 && gy < ROWS && gx >= 0 && gx < COLS) {
+        grid[gy][gx] = color;
+      }
+    }
+  }
+  clearLines();
+  spawnPiece();
+  draw();
+}
+
+// Detect and remove completed rows, apply scoring + level progression.
+function clearLines() {
+  let cleared = 0;
+  // Scan from the bottom up; rebuild the grid without full rows.
+  for (let r = ROWS - 1; r >= 0; r--) {
+    if (grid[r].every(cell => cell !== 0)) {
+      // Remove this row and insert a fresh empty row at the bottom.
+      grid.splice(r, 1);
+      grid.unshift(new Array(COLS).fill(0));
+      cleared++;
+      r++; // re-check the same index since rows shifted down
+    }
+  }
+  if (cleared > 0) {
+    lines += cleared;
+    score += LINE_SCORES[cleared] * level;
+    // Level rises every 10 lines; speed scales with level.
+    const newLevel = Math.floor(lines / 10) + 1;
+    if (newLevel !== level) {
+      level = newLevel;
+      dropInterval = Math.max(MIN_DROP_MS, BASE_DROP_MS - (level - 1) * 60);
+    }
+    updateHUD();
+  }
+}
+
+/* ---------------- Game lifecycle ---------------- */
+
+// Reset everything and start a fresh game.
+function startGame() {
+  grid = createGrid();
+  score = 0;
+  level = 1;
+  lines = 0;
+  dropInterval = BASE_DROP_MS;
+  dropTimer = 0;
+  lastTime = performance.now();
+  running = true;
+  paused = false;
+  gameOver = false;
+
+  nextKey = randomPieceKey();
+  spawnPiece();
+  updateHUD();
+
+  startOverlay.classList.remove("show");
+  pauseOverlay.classList.remove("show");
+  overOverlay.classList.remove("show");
+
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(loop);
+}
+
+// Toggle pause on/off.
+function togglePause() {
+  if (!running || gameOver) return;
+  paused = !paused;
+  if (paused) {
+    pauseOverlay.classList.add("show");
+  } else {
+    pauseOverlay.classList.remove("show");
+    lastTime = performance.now(); // reset clock so no instant drop
+    rafId = requestAnimationFrame(loop);
+  }
+}
+
+// End the game and show the game-over screen.
+function endGame() {
+  running = false;
+  gameOver = true;
+  finalScoreLine.textContent = "Final score: " + score;
+  overOverlay.classList.add("show");
+  if (rafId) cancelAnimationFrame(rafId);
+}
+
+/* ---------------- Main loop ----------------
+   Uses requestAnimationFrame with delta timing. Accumulates time
+   and triggers an automatic drop once dropInterval elapses.
+---------------------------------------------- */
+function loop(now) {
+  if (!running || paused) return;   // stop scheduling while paused/over
+  const delta = now - lastTime;
+  lastTime = now;
+  dropTimer += delta;
+
+  // Automatic gravity step.
+  if (dropTimer >= dropInterval) {
+    dropTimer = 0;
+    if (!collides(current.key, current.shapeIndex, current.x, current.y + 1)) {
+      current.y += 1;
+    } else {
+      lockPiece();
+    }
+    draw();
+  }
+
+  rafId = requestAnimationFrame(loop);
+}
+
+/* ---------------- Rendering ---------------- */
+
+// Draw a single rounded-ish filled cell with a subtle bevel.
+function drawCell(ctx, x, y, size, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, size, size);
+  // Light top-left highlight and dark bottom-right shade for depth.
+  ctx.fillStyle = "rgba(255,255,255,0.14)";
+  ctx.fillRect(x, y, size, Math.max(2, size * 0.12));
+  ctx.fillRect(x, y, Math.max(2, size * 0.12), size);
+  ctx.fillStyle = "rgba(0,0,0,0.22)";
+  ctx.fillRect(x, y + size - Math.max(2, size * 0.12), size, Math.max(2, size * 0.12));
+  ctx.fillRect(x + size - Math.max(2, size * 0.12), y, Math.max(2, size * 0.12), size);
+}
+
+// Render the full board: empty cells, grid lines, locked blocks, active piece.
+function draw() {
+  // Background.
+  boardCtx.fillStyle = "#0d1117";
+  boardCtx.fillRect(0, 0, boardCanvas.width, boardCanvas.height);
+
+  // Empty cell wells + grid lines.
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const x = c * CELL, y = r * CELL;
+      boardCtx.fillStyle = "#161b22";
+      boardCtx.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
+    }
+  }
+
+  // Locked blocks from the grid.
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (grid[r][c] !== 0) {
+        drawCell(boardCtx, c * CELL, r * CELL, CELL, grid[r][c]);
+      }
+    }
+  }
+
+  // Active piece (drawn on top).
+  if (current) {
+    const shape = currentShape();
+    const color = PIECES[current.key].color;
+    for (let r = 0; r < shape.length; r++) {
+      for (let c = 0; c < shape[r].length; c++) {
+        if (!shape[r][c]) continue;
+        const gx = current.x + c;
+        const gy = current.y + r;
+        if (gy >= 0) drawCell(boardCtx, gx * CELL, gy * CELL, CELL, color);
+      }
+    }
+  }
+}
+
+// Render the next-piece preview centered in its canvas.
+function drawNext() {
+  const size = 24; // preview cell size
+  nextCtx.fillStyle = "#0d1117";
+  nextCtx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
+
+  if (!nextKey) return;
+  // Use the first rotation state for a clean, representative preview.
+  const shape = PIECES[nextKey].shapes[0];
+  const color = PIECES[nextKey].color;
+
+  // Find the bounding box of filled cells to center the piece.
+  let minR = 99, maxR = -1, minC = 99, maxC = -1;
+  for (let r = 0; r < shape.length; r++) {
+    for (let c = 0; c < shape[r].length; c++) {
+      if (shape[r][c]) {
+        if (r < minR) minR = r;
+        if (r > maxR) maxR = r;
+        if (c < minC) minC = c;
+        if (c > maxC) maxC = c;
+      }
+    }
+  }
+  const w = (maxC - minC + 1) * size;
+  const h = (maxR - minR + 1) * size;
+  const offX = (nextCanvas.width - w) / 2 - minC * size;
+  const offY = (nextCanvas.height - h) / 2 - minR * size;
+
+  for (let r = 0; r < shape.length; r++) {
+    for (let c = 0; c < shape[r].length; c++) {
+      if (!shape[r][c]) continue;
+      drawCell(nextCtx, offX + c * size, offY + r * size, size, color);
+    }
+  }
+}
+
+// Refresh the score / level / lines readouts.
+function updateHUD() {
+  scoreEl.textContent = score;
+  levelEl.textContent = level;
+  linesEl.textContent = lines;
+}
+
+/* ---------------- Input: keyboard ---------------- */
+document.addEventListener("keydown", (e) => {
+  // Prevent the page from scrolling on arrow/space presses.
+  if (["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"," ","Spacebar"].includes(e.key)) {
+    e.preventDefault();
+  }
+  switch (e.key) {
+    case "ArrowLeft":  move(-1); break;
+    case "ArrowRight": move(1);  break;
+    case "ArrowUp":    rotate(); break;
+    case "ArrowDown":  softDrop(); break;
+    case " ":
+    case "Spacebar":   hardDrop(); break;
+    case "p":
+    case "P":          togglePause(); break;
+    default: break;
+  }
+  draw();
+});
+
+/* ---------------- Input: on-screen buttons ----------------
+   Buttons fire the same actions as the keyboard. We use pointerdown
+   for responsiveness and repeat-move on hold for left/right/down.
+----------------------------------------------------------- */
+function bindButton(id, action, { repeat = false } = {}) {
+  const el = document.getElementById(id);
+  let holdTimer = null;
+
+  const fire = () => { action(); draw(); };
+
+  el.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    fire();
+    if (repeat) {
+      // After a short delay, repeat the action while held.
+      holdTimer = setInterval(fire, 90);
+    }
+  });
+  const stop = () => { if (holdTimer) { clearInterval(holdTimer); holdTimer = null; } };
+  el.addEventListener("pointerup", stop);
+  el.addEventListener("pointerleave", stop);
+  el.addEventListener("pointercancel", stop);
+}
+
+bindButton("btn-left",  () => move(-1), { repeat: true });
+bindButton("btn-right", () => move(1),  { repeat: true });
+bindButton("btn-down",  () => softDrop(), { repeat: true });
+bindButton("btn-rot",   () => rotate());
+bindButton("btn-drop",  () => hardDrop());
+
+document.getElementById("btnPause").addEventListener("click", togglePause);
+document.getElementById("btnRestart").addEventListener("click", startGame);
+document.getElementById("btnRestartOver").addEventListener("click", startGame);
+document.getElementById("btnStart").addEventListener("click", startGame);
+
+/* ---------------- Initial paint ----------------
+   Draw an empty board behind the start overlay so the screen isn't
+   blank before the first game.
+----------------------------------------------- */
+grid = createGrid();
+draw();
+</script>
+</body>
+</html>

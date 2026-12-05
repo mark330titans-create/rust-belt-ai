@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab Status Board</title>
+<style>
+  :root {
+    --bg: #10141a;
+    --card: #1a212b;
+    --border: #2c3644;
+    --text: #e6edf3;
+    --muted: #9aa7b4;
+    --accent: #4da3ff;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --red: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.4;
+  }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 1rem; }
+  fieldset, .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    margin: 0 0 1rem;
+  }
+  legend, label { font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; }
+  .controls > div { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+  .controls > div:first-child { flex: 1 1 200px; }
+  input, select, button {
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .45rem .6rem;
+  }
+  input:focus, select:focus, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  button { cursor: pointer; background: #223046; }
+  button:hover { border-color: var(--accent); }
+  #count { color: var(--muted); margin: 0 0 .5rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  caption { text-align: left; padding: .5rem .75rem; color: var(--muted); font-size: .85rem; }
+  th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  th { background: #161d26; }
+  th button {
+    background: none; border: none; padding: 0; font-weight: 600;
+    display: inline-flex; gap: .3rem; align-items: center;
+  }
+  th button:hover { color: var(--accent); }
+  .sort-ind { font-size: .75em; color: var(--muted); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.num button { justify-content: flex-end; width: 100%; }
+  .badge {
+    display: inline-block; padding: .1rem .55rem; border-radius: 999px;
+    font-size: .8rem; font-weight: 600; border: 1px solid;
+  }
+  .badge.online   { color: var(--green);  border-color: var(--green); }
+  .badge.degraded { color: var(--yellow); border-color: var(--yellow); }
+  .badge.offline  { color: var(--red);    border-color: var(--red); }
+  .empty { color: var(--muted); text-align: center; padding: 1rem; }
+  form .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  form .grid > div { display: flex; flex-direction: column; gap: .25rem; }
+  form .actions { margin-top: .75rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  #form-msg { margin: 0; font-size: .9rem; }
+  #form-msg.err { color: var(--red); }
+  #form-msg.ok { color: var(--green); }
+  @media (max-width: 600px) {
+    form .grid { grid-template-columns: 1fr; }
+    .controls > div { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Homelab Status Board</h1>
+
+  <div class="panel controls">
+    <div>
+      <label for="search">Search (name or host)</label>
+      <input id="search" type="search" placeholder="e.g. jellyfin or 192.0.2">
+    </div>
+    <div>
+      <label for="status-filter">Status</label>
+      <select id="status-filter">
+        <option value="all">All</option>
+        <option value="online">Online</option>
+        <option value="degraded">Degraded</option>
+        <option value="offline">Offline</option>
+      </select>
+    </div>
+  </div>
+
+  <p id="count" aria-live="polite"></p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Click a column header to sort.</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-key="name"><button type="button" aria-label="Sort by name">Name <span class="sort-ind" aria-hidden="true"></span></button></th>
+          <th scope="col" data-key="host"><button type="button" aria-label="Sort by host">Host <span class="sort-ind" aria-hidden="true"></span></button></th>
+          <th scope="col" data-key="status"><button type="button" aria-label="Sort by status">Status <span class="sort-ind" aria-hidden="true"></span></button></th>
+          <th scope="col" class="num" data-key="cpu"><button type="button" aria-label="Sort by CPU percent">CPU % <span class="sort-ind" aria-hidden="true"></span></button></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <form id="add-form" novalidate>
+    <fieldset>
+      <legend>Add a service</legend>
+      <div class="grid">
+        <div>
+          <label for="new-name">Service name</label>
+          <input id="new-name" name="name" type="text" required autocomplete="off">
+        </div>
+        <div>
+          <label for="new-host">Host / IP</label>
+          <input id="new-host" name="host" type="text" autocomplete="off" placeholder="optional">
+        </div>
+        <div>
+          <label for="new-status">Status</label>
+          <select id="new-status" name="status">
+            <option value="online">Online</option>
+            <option value="degraded">Degraded</option>
+            <option value="offline">Offline</option>
+          </select>
+        </div>
+        <div>
+          <label for="new-cpu">CPU %</label>
+          <input id="new-cpu" name="cpu" type="number" min="0" max="100" step="1" value="0">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit">Add service</button>
+        <p id="form-msg" role="status" aria-live="polite"></p>
+      </div>
+    </fieldset>
+  </form>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var LS_KEY = 'homela…d.v1';
+  var STATUSES = ['online', 'degraded', 'offline'];
+
+  var SEED = [
+    { name: 'Jellyfin',       host: '192.0.2.11',  status: 'online',   cpu: 23 },
+    { name: 'Qdrant',         host: '192.0.2.12', status: 'online',   cpu: 11 },
+    { name: 'n8n',            host: '192.0.2.13',  status: 'degraded', cpu: 64 },
+    { name: 'Home Assistant', host: '192.0.2.14',  status: 'online',   cpu: 38 },
+    { name: 'Pi-hole',        host: '192.0.2.15',  status: 'online',   cpu: 5  },
+    { name: 'Ollama',         host: '192.0.2.16',  status: 'offline',  cpu: 0  },
+    { name: 'Gitea',          host: '192.0.2.17',  status: 'online',   cpu: 9  },
+    { name: 'OPNsense',       host: '192.0.2.18',   status: 'online',   cpu: 17 }
+  ];
+
+  // ---- storage (tolerant of corrupt data) ----
+  function sanitizeEntry(item) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+    if (typeof item.name !== 'string' || !item.name.trim()) return null;
+    var status = STATUSES.indexOf(item.status) !== -1 ? item.status : 'online';
+    var cpu = Number(item.cpu);
+    if (!isFinite(cpu)) cpu = 0;
+    cpu = Math.min(100, Math.max(0, Math.round(cpu)));
+    return {
+      name: item.name.trim().slice(0, 80),
+      host: typeof item.host === 'string' ? item.host.trim().slice(0, 80) : '',
+      status: status,
+      cpu: cpu
+    };
+  }
+
+  function loadServices() {
+    var raw;
+    try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }
+    if (raw === null) return SEED.slice();
+    try {
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) throw new Error('not an array');
+      var seen = {}, out = [];
+      for (var i = 0; i < parsed.length; i++) {
+        var s = sanitizeEntry(parsed[i]);
+        if (!s) continue;
+        var k = s.name.toLowerCase();
+        if (seen[k]) continue;
+        seen[k] = true;
+        out.push(s);
+      }
+      return out;
+    } catch (e) {
+      console.warn('Stored data was invalid; falling back to defaults.', e);
+      return SEED.slice();
+    }
+  }
+
+  function saveServices() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(services));
+      return true;
+    } catch (e) {
+      console.warn('Could not persist to localStorage.', e);
+      return false;
+    }
+  }
+
+  // ---- state ----
+  var services = loadServices();
+  var query = '';
+  var statusFilter = 'all';
+  var sortKey = 'name';
+  var sortDir = 1; // 1 asc, -1 desc
+
+  // ---- elements ----
+  var searchEl = document.getElementById('search');
+  var filterEl = document.getElementById('status-filter');
+  var countEl = document.getElementById('count');
+  var rowsEl = document.getElementById('rows');
+  var form = document.getElementById('add-form');
+  var msgEl = document.getElementById('form-msg');
+
+  // ---- rendering ----
+  function filteredSorted() {
+    var q = query.toLowerCase();
+    var list = services.filter(function (s) {
+      var matchQ = !q ||
+        s.name.toLowerCase().indexOf(q) !== -1 ||
+        s.host.toLowerCase().indexOf(q) !== -1;
+      var matchS = statusFilter === 'all' || s.status === statusFilter;
+      return matchQ && matchS;
+    });
+    list.sort(function (a, b) {
+      var va = a[sortKey], vb = b[sortKey];
+      if (typeof va === 'string') va = va.toLowerCase();
+      if (typeof vb === 'string') vb = vb.toLowerCase();
+      if (va < vb) return -sortDir;
+      if (va > vb) return sortDir;
+      return 0;
+    });
+    return list;
+  }
+
+  function render() {
+    var list = filteredSorted();
+    rowsEl.textContent = '';
+    if (list.length === 0) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 4;
+      td.className = 'empty';
+      td.textContent = 'No services match.';
+      tr.appendChild(td);
+      rowsEl.appendChild(tr);
+    } else {
+      list.forEach(function (s) {
+        var tr = document.createElement('tr');
+
+        var tdName = document.createElement('td');
+        tdName.textContent = s.name;
+        tr.appendChild(tdName);
+
+        var tdHost = document.createElement('td');
+        tdHost.textContent = s.host || '—';
+        tr.appendChild(tdHost);
+
+        var tdStatus = document.createElement('td');
+        var badge = document.createElement('span');
+        badge.className = 'badge ' + s.status;
+        badge.textContent = s.status;
+        tdStatus.appendChild(badge);
+        tr.appendChild(tdStatus);
+
+        var tdCpu = document.createElement('td');
+        tdCpu.className = 'num';
+        tdCpu.textContent = s.cpu + '%';
+        tr.appendChild(tdCpu);
+
+        rowsEl.appendChild(tr);
+      });
+    }
+    countEl.textContent = 'Showing ' + list.length + ' of ' + services.length + ' services';
+
+    // sort indicators + aria-sort
+    var ths = document.querySelectorAll('thead th[data-key]');
+    for (var i = 0; i < ths.length; i++) {
+      var th = ths[i];
+      var ind = th.querySelector('.sort-ind');
+      if (th.getAttribute('data-key') === sortKey) {
+        th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+        ind.textContent = sortDir === 1 ? '▲' : '▼';
+      } else {
+        th.setAttribute('aria-sort', 'none');
+        ind.textContent = '';
+      }
+    }
+  }
+
+  // ---- events ----
+  searchEl.addEventListener('input', function () {
+    query = searchEl.value;
+    render();
+  });
+
+  filterEl.addEventListener('change', function () {
+    statusFilter = filterEl.value;
+    render();
+  });
+
+  var thButtons = document.querySelectorAll('thead th[data-key] button');
+  for (var i = 0; i < thButtons.length; i++) {
+    thButtons[i].addEventListener('click', function () {
+      var key = this.closest('th').getAttribute('data-key');
+      if (key === sortKey) {
+        sortDir = -sortDir;
+      } else {
+        sortKey = key;
+        sortDir = 1;
+      }
+      render();
+    });
+  }
+
+  function setMsg(text, cls) {
+    msgEl.textContent = text;
+    msgEl.className = cls || '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nameEl = document.getElementById('new-name');
+    var hostEl = document.getElementById('new-host');
+    var statusEl = document.getElementById('new-status');
+    var cpuEl = document.getElementById('new-cpu');
+
+    var name = nameEl.value.trim();
+    if (!name) {
+      setMsg('Service name is required.', 'err');
+      nameEl.focus();
+      return;
+    }
+    var dupe = services.some(function (s) {
+      return s.name.toLowerCase() === name.toLowerCase();
+    });
+    if (dupe) {
+      setMsg('"' + name + '" already exists.', 'err');
+      nameEl.focus();
+      return;
+    }
+
+    var cpu = Number(cpuEl.value);
+    if (!isFinite(cpu)) cpu = 0;
+
+    var entry = sanitizeEntry({
+      name: name,
+      host: hostEl.value,
+      status: statusEl.value,
+      cpu: Math.min(100, Math.max(0, Math.round(cpu)))
+    });
+    services.push(entry);
+    var saved = saveServices();
+    setMsg(
+      saved ? 'Added "' + entry.name + '".' : 'Added "' + entry.name + '" but could not save to localStorage.',
+      saved ? 'ok' : 'err'
+    );
+    form.reset();
+    nameEl.focus();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
