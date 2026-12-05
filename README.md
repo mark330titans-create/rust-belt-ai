@@ -64,6 +64,7 @@ Details: [candidate hardware](docs/03-candidate-hardware.md) · [GPUs](docs/04-g
 | [10 — Patch log: dp4a for P100](docs/10-patches-dp4a-sm60.md) | Tested community patch, measured gains, mainline-vs-TurboQuant warning. Quality check pending |
 | [11 — Patch stack harvest](docs/11-patch-stack-harvest.md) | Full P100 patch port: +100% prefill measured, quality cost documented, reproducible in `bench/` |
 | [12 — The model shelf](docs/12-model-shelf.md) | Every model the bench runs: sizes, roles, measured speeds, codebench scoreboard |
+| [13 — Qwen4-35B-A3B](docs/13-qwen4-35b-a3b.md) | New-architecture 35B MoE on the 24 GB pool: side-build recipe, three layouts, context ladder to 262k, retrieval bench vs the incumbent, the output-cap lesson |
 | [Buyer checklist](checklists/buyer-checklist.md) | One page to run before you click "Buy It Now" |
 | [Contributing](CONTRIBUTING.md) | How to submit your own build and benchmarks |
 

@@ -15,6 +15,7 @@ roster (Oct–Nov runs, single stream):
 | Ornith-1.5-35B-A3B | 21.7 GB | pool (both GPUs), 96k ctx | daily driver #1; the 64k model my agent stack requires | ~45.8 tok/s [measured] |
 | Flint | 18.5 GB | pool, 64k ctx | second pool seat (thinking + no-think twins) | [unmeasured speed; codebench below] |
 | Qwen3.6-35B-A3B | 16.9 GB | pool, 96k ctx | daily driver A/B vs Ornith; best repo-reader in my tests | ~42.8 tok/s [measured] |
+| Qwen4-35B-A3B | 29.7 GB (Q3_K_M) | pool, 128k f16 (loads to 262k) | second pool arm; ties Ornith on retrieval, newer-llama.cpp build required | ~38 tok/s [measured]; see [13](13-qwen4-35b-a3b.md) |
 | Gemma-4-26B-A4B | 12.7 GB | pool 98k **and** solo 64k | **coding seat** (replaced Tiel-Coder 2026-11-24) | ~41–48 tok/s [measured] |
 | Gemma-4-12B | 9.8 GB | P100 solo, 32–64k | small chat/agentic; thinking + no-think twins | [unmeasured speed; codebench below] |
 | Qwen3-14B | 9.0 GB | P100 solo, 32k | mid-size slot | [unmeasured speed] |
