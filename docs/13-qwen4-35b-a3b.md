@@ -11,6 +11,10 @@ one model loaded at a time). Single runs, temperature 0, one stream. Read the
 > known-model drift control against my patched build. Treat speeds as "stock
 > upstream on Pascal", not as a ceiling.
 
+**Model file:** [bartowski/Qwen4-35B-A3B-GGUF](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF), file `Qwen4-35B-A3B-Q3_K_M.gguf`
+(29,715,747,104 bytes, sha256 `e36621e05ecf7f35b40ed0b774fed9a0875f7862956842c3b3cb22fe2899b713`).
+Every number on this page used that exact file; check your download against the hash.
+
 ## The 60-second answer
 
 | Question | Answer |
