@@ -104,11 +104,14 @@ forks:
     branch: p100-optimizations
     upstream_commit: 2db901e8d8b93f74033bf334b3086aa1b572782b
     license: MIT
-    status: candidate-solo   # speed measured, quality gate (perplexity + codebench) NOT yet run
+    status: default-solo     # P100-solo default for models that pass the codebench gate; perplexity waived (see chapter 16)
     target: p100             # sm_60-only build; cannot include sm_61, so never the pool
     build: build-kmic.sh
     receipt: receipts/2026-12-05-kmic-fork-solo-abab.md
+    receipt_quality: receipts/2026-12-06-kmic-quality-gate.md
     credit: Kmic-68 (Kaden)
     notes: >
       +24% decode / +6% prefill vs mainline+dp4a on Gemma-26B MoE, P100 solo [measured].
+      Quality gate: fork >= live - 5 of 48 on codebench; passed for Gemma-26B, Ornith-9B, Qwen3.5-9B.
+      Ornith-tools and Gemma-12B held.
       Author's dense-27B two-P100 numbers not reproduced. Fork-only env vars (P2P, pre-Volta graphs) unused.
