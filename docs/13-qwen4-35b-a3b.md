@@ -10,6 +10,9 @@ one model loaded at a time). Single runs, temperature 0, one stream. Read the
 > build** from [11](11-patch-stack-harvest.md), and I have not yet run a
 > known-model drift control against my patched build. Treat speeds as "stock
 > upstream on Pascal", not as a ceiling.
+>
+> **Follow-up:** I tested a Q4 quant against this Q3 and it also tied; see
+> [15](15-qwen4-iq4xs-vs-q3.md).
 
 **Model file:** [bartowski/Qwen4-35B-A3B-GGUF](https://huggingface.co/bartowski/Qwen4-35B-A3B-GGUF), file `Qwen4-35B-A3B-Q3_K_M.gguf`
 (29,715,747,104 bytes, sha256 `e36621e05ecf7f35b40ed0b774fed9a0875f7862956842c3b3cb22fe2899b713`).

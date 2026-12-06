@@ -66,6 +66,7 @@ Details: [candidate hardware](docs/03-candidate-hardware.md) · [GPUs](docs/04-g
 | [12 — The model shelf](docs/12-model-shelf.md) | Every model the bench runs: sizes, roles, measured speeds, codebench scoreboard |
 | [13 — Qwen4-35B-A3B](docs/13-qwen4-35b-a3b.md) | New-architecture 35B MoE on the 24 GB pool: side-build recipe, three layouts, context ladder to 262k, retrieval bench vs the incumbent, the output-cap lesson |
 | [14 — What Qwen4 built](docs/14-qwen4-build-tests.md) | Two one-shot builds (a Tetris-style game and a status board), both published, with an independent browser test of each and the bugs I found |
+| [15 — Qwen4: IQ4_XS vs Q3_K_M](docs/15-qwen4-iq4xs-vs-q3.md) | Does a Q4 quant beat Q3 on the same pool? Context ladder, retrieval bench, code bench, VRAM cost, and a thinking-setting trap that faked a win |
 | [Buyer checklist](checklists/buyer-checklist.md) | One page to run before you click "Buy It Now" |
 | [Contributing](CONTRIBUTING.md) | How to submit your own build and benchmarks |
 
