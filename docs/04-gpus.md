@@ -25,6 +25,22 @@ Prices are eBay Buy It Now asks checked on 2026-12-07, delivered where shipping 
 - **Traps in the P100 search results.** Most of the cheapest rows are SXM2-to-PCIe adapter boards at $52–95, which are not a GPU. Also dropped: V100 SXM2 lots with a price range, a "12/16GB" blower-fan kit listed as a range, and liquid-cooler bundles.
 - **Shipping and fees.** Most cheap cards ship from China, and the listings say import fees are included. The older "$75–100 each" figure in community threads predates this.
 
+### Live prices (updated weekly)
+
+A script refreshes this table every week from eBay Buy It Now asks. It also writes `data/gpu-prices.json` (latest snapshot) and `data/gpu-prices-history.csv` (one row per card per week), which scripts and agents can read directly. The script is [`tools/gpu_price_watch.py`](../tools/gpu_price_watch.py).
+
+<!-- gpu-prices:start -->
+_Updated automatically, last run 2026-12-07. Asks (Buy It Now plus listed delivery), not sold prices. Multi-variant price ranges, adapter boards, parts-only and accessory listings are filtered out. Machine-readable copy: [`data/gpu-prices.json`](../data/gpu-prices.json); history: [`data/gpu-prices-history.csv`](../data/gpu-prices-history.csv)._
+
+| Card | Cheapest delivered | Median of 5 cheapest | Listings | Cheapest listing |
+|---|---|---|---|---|
+| Tesla P100 16 GB (PCIe) | $191 | $222 | 48 | [Open Box, ships from China, best offer](https://www.ebay.com/itm/920070851971) |
+| Tesla P40 24 GB | $275 | $280 | 45 | [Pre-Owned, ships from China, best offer](https://www.ebay.com/itm/147665755569) |
+| Tesla V100 16 GB (PCIe) | $290 | $354 | 51 | [Pre-Owned, ships from United States, best offer](https://www.ebay.com/itm/801011316055) |
+| Tesla V100 32 GB (PCIe) | $690 | $698 | 53 | [Pre-Owned, ships from United States](https://www.ebay.com/itm/168906667934) |
+| GeForce GTX 1070 8 GB | $77 | $99 | 47 | [Pre-Owned, ships from United States](https://www.ebay.com/itm/147369301269) |
+<!-- gpu-prices:end -->
+
 ## Pick by budget
 
 - **~$250 GPU budget → P100.** (I paid $80; that price is gone.) Best $/GB-bandwidth if you're willing to use a patched llama.cpp.
