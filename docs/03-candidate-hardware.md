@@ -85,11 +85,11 @@ DDR4 predicts nothing about 4G decoding, but a **bundled** DDR4 box can cost the
 |---|---|
 | HP Z420 + E5-1620 + cooler | $63 |
 | 24→18-pin adapter with buck-boost | $11 |
-| Tesla P100 16 GB | ~$80 |
+| Tesla P100 16 GB | ~$80 (what I paid in September; about $190–225 delivered as of 2026-12-07, see [chapter 4](04-gpus.md)) |
 | 4×8 GB ECC UDIMM matched | $33 (with coupon) |
 | Display card (GTX 1070, already owned) | $0 (or ~$25 for a Quadro K620/P400) |
 | PSU (700 W ATX, already owned) | $0 (new ~$50–70) |
 | Fan shroud / fan for passive card | $20–40 |
-| **Out-of-pocket total** | **≈ $210–270** |
+| **Out-of-pocket total** | **≈ $210–270 as I built it; roughly $320–415 if you buy the P100 at December 2026 prices** |
 
-Used-card pricing check: a community thread confirmed P100s at **$75–100** each from multiple buyers, with total cost per card including cooling and adapters at $100–140. [community, 2026-09]
+Used-card pricing check: a community thread confirmed P100s at **$75–100** each from multiple buyers, with total cost per card including cooling and adapters at $100–140. [community, 2026-09]. That band is out of date: on 2026-12-07 the cheapest real PCIe P100 on eBay was $191 delivered, and most listings sat at $220–250. The live table in [chapter 4](04-gpus.md) is refreshed weekly.

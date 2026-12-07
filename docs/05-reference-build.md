@@ -8,14 +8,14 @@ The machine this guide is based on. Everything here was done on real hardware be
 |---|---|---|
 | HP Z420 (618263-001), Xeon E5-1620, HP heatsink, 4 GB | 99.9 % seller feedback | $63 |
 | 24→18-pin PSU adapter **with buck-boost converter** | The $20 one without it was rejected | $11 |
-| Tesla P100 16 GB PCIe | Passive, 8-pin EPS | ~$80 |
+| Tesla P100 16 GB PCIe | Passive, 8-pin EPS. Paid in September; about $190–225 delivered as of 2026-12-07 ([chapter 4](04-gpus.md)) | ~$80 |
 | GTX 1070 8 GB | Display card + second pool member (owned) | $0 |
 | 4×8 GB DDR3-1600 **ECC UDIMM**, matched (A-Tech, 2Rx8) | After the first RAM attempt failed (below) | $33 |
 | 700 W ATX PSU, dedicated EPS cable for the P100 (owned) | | $0 |
 | Shroud + 80 mm fan for the P100 | | ~$20–40 |
 | Spare 512 GB SSD for models; HDD for backups | Model load matters: 18 GB ≈ 35 s SSD vs ≈ 3 min HDD | owned |
 
-**Total out-of-pocket: roughly $210–270.**
+**Total out-of-pocket: roughly $210–270** at what I paid. Swapping in today's P100 price (about $190–225 delivered instead of $80) puts the same build at roughly $320–415. The other lines are September prices and have not been rechecked.
 
 ## Physical layout
 
