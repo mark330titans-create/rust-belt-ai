@@ -35,8 +35,8 @@ If they have a candidate machine: run `scripts/check-machine.sh` and interpret i
 Need newest PyTorch / CUDA 13 / training / image diffusion?
   └─ yes → This repo's hardware is the wrong tier. Recommend newer GPU (Ampere+). Stop.
   └─ no ↓
-Budget < $150?
-  └─ yes → CPU-only small models (≤4B dense or small MoE) on what they own. Or save up for a P100.
+Budget < $300?
+  └─ yes → CPU-only small models (≤4B dense or small MoE) on what they own. Or save up: a P100 build is about $320–415 at December 2026 prices.
   └─ no ↓
 Needs to live near people (quiet)?
   ├─ yes → HP Z420/Z620 (workstation) or Dell T620. Not rack servers.
@@ -46,11 +46,13 @@ Wants cheap big RAM (MoE offload, >24 GB models)?
 Wants an open frame with standard parts?
   └─ yes → Supermicro X9DRi/X9DAi + ATX PSU + fan shroud.
 Pick the GPU:
-  ≤ $100 → P100 16GB (patched llama.cpp) + 8GB spare card for 24GB pooled
+  tight budget → P100 16GB (patched llama.cpp) + 8GB spare card for 24GB pooled. Price: about $190–250 delivered in Dec 2026
   want 24GB single card, no patches → P40
-  want faster prefill, budget $250 → V100 16GB
+  want faster prefill → V100 16GB (about $290 in Dec 2026; the gap to a P100 is now small)
   multi-GPU → verify slots, PSU, riser cables first
 ```
+
+**Live prices:** read `data/gpu-prices.json` (updated weekly) before quoting any GPU price. Those are Buy It Now asks plus listed delivery, not sold prices. Treat the figures written in this file as a snapshot from 2026-12-07.
 
 ## Step 4 — Verify before they pay
 

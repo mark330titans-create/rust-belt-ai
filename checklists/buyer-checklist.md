@@ -38,7 +38,7 @@ Copy this, fill it in per listing.
 ## GPU
 - [ ] Return window long enough to run a 30-minute thermal test
 - [ ] Not "for parts / untested"
-- [ ] Price within band ($75–100 P100; verify live)
+- [ ] Price near the current floor for that card (see `data/gpu-prices.json`, refreshed weekly; a P100 was $191–250 delivered on 2026-12-07). Compare delivered price including import fees, and ignore SXM2 adapter boards
 - [ ] Driver plan: 580.x pinned; CUDA 12.x
 
 ## Total cost
