@@ -4,24 +4,33 @@
 
 ## Comparison
 
+Prices are eBay Buy It Now asks checked on 2026-12-07, delivered where shipping is shown, with SXM2 adapter boards, parts-only and variant-range listings removed. They are asks, not sold prices (see the note under the table). Earlier price bands in this chapter ran about half of today's P100 figure.
+
 | Card | VRAM | Bandwidth | Compute notes | Price (used) | Idle | Notes |
 |---|---|---|---|---|---|---|
-| **Tesla P100 16 GB** | 16 GB HBM2 | ~730 GB/s (≈300 practical) | sm_60, fast FP16, **no tensor cores, no DP4A** | **$75–100** | n/a | Best $/GB-bandwidth. **Needs a patched llama.cpp build.** |
-| Tesla P40 24 GB | 24 GB GDDR5 | ~350–400 GB/s | sm_61, ~11 TFLOPS, no fast FP16 | ~$100 (2 yrs ago) → check now | 8–9 W | More VRAM, slower. Bigger BAR (24 GB). Titan Xp / P6000 silicon |
-| Tesla V100 PCIe 16 GB | 16 GB HBM2 | 900 GB/s | **Tensor cores**, sm_70 | $230–250 | 40–45 W | ~7× faster prefill than P100; ~3× the price; ~2.5–3× P40 in compute |
-| V100 32 GB | 32 GB HBM2 | 900 GB/s | Tensor cores | $350–600 | | Premium pick |
-| GTX 1070 / 1080 | 8 GB | ~256 GB/s | sm_61 | $50–100 | | Good display card + second pool member |
+| **Tesla P100 16 GB** | 16 GB HBM2 | ~730 GB/s (≈300 practical) | sm_60, fast FP16, **no tensor cores, no DP4A** | **~$220–250** (was $75–100) | n/a | Best $/GB-bandwidth. **Needs a patched llama.cpp build.** Passive: no fan, needs a shroud or blower |
+| Tesla P40 24 GB | 24 GB GDDR5 | ~350–400 GB/s | sm_61, ~11 TFLOPS, no fast FP16 | ~$275–290 | 8–9 W | More VRAM, slower. Bigger BAR (24 GB). Titan Xp / P6000 silicon |
+| Tesla V100 PCIe 16 GB | 16 GB HBM2 | 900 GB/s | **Tensor cores**, sm_70 | ~$290 (one clean listing found) | 40–45 W | ~7× faster prefill than P100; now only ~1.3× the P100 price; ~2.5–3× P40 in compute |
+| V100 32 GB | 32 GB HBM2 | 900 GB/s | Tensor cores | ~$690–700 (V100S PCIe, US sellers) | | Premium pick. The only listings I found were V100S from sellers with no feedback, so treat the number as thin |
+| GTX 1070 / 1080 | 8 GB | ~256 GB/s | sm_61 | $75–100 working; ~$50–70 parts-only | | Good display card + second pool member |
 | AMD MI50 | 16–32 GB | ~1 TB/s | ROCm only | check | | ~25 % faster than P40; needs ROCm [community] |
 | AMD V620 | 32 GB | | ROCm only | ~$350 | | Watch candidate [community] |
 | Tesla P4 | 8 GB | | 75 W | cheap | | Low-power sidecar |
 | Tesla M40 | 12/24 GB | | sm_52 (Maxwell) | cheap | | Older still; CUDA support ending sooner |
 
+### Pricing note (2026-12-07)
+
+- **The P100 has roughly tripled since I bought mine.** I paid $80. The cheapest real PCIe cards today are about $222 delivered (open box, shipped from China, Best Offer on) and $228 for a listing with 171 sold. A US-based, tested, repasted card is $250 shipped. Cards bundled with a fan shroud and power adapter run about $230–250.
+- **These are asks.** Sold-price filters on eBay need a signed-in session, so I could not check what cards actually cleared at. The sold counts on individual listings (171 and 71 on the two cheapest) show the listings are moving, but not what price they moved at.
+- **Traps in the P100 search results.** Most of the cheapest rows are SXM2-to-PCIe adapter boards at $52–95, which are not a GPU. Also dropped: V100 SXM2 lots with a price range, a "12/16GB" blower-fan kit listed as a range, and liquid-cooler bundles.
+- **Shipping and fees.** Most cheap cards ship from China, and the listings say import fees are included. The older "$75–100 each" figure in community threads predates this.
+
 ## Pick by budget
 
-- **~$100 GPU budget → P100.** ($80 in my case.) Best choice if you're willing to use a patched llama.cpp.
-- **~$250 → V100 16 GB.** Notably faster for long prompts. Same VRAM as a P100, so only worth it if prefill speed matters.
+- **~$250 GPU budget → P100.** (I paid $80; that price is gone.) Best $/GB-bandwidth if you're willing to use a patched llama.cpp.
+- **~$290 → V100 16 GB.** Notably faster for long prompts. Same VRAM as a P100. With the P100 now at ~$225 delivered, the gap is about $65, so for a single-card build the V100 is a closer call than it was; the P100 still wins on a pooled build where you need two cards.
 - **Need 24 GB single-card → P40.** Costs speed. No Flash Attention, no fast FP16.
-- **Two P100s** (~$160–200) = 32 GB with 1.46 TB/s combined. Community reported ~50 t/s on a 35B MoE and ~20–55 t/s on a 27B depending on quant and fork. [community]
+- **Two P100s** (~$440–500 at today's prices; ~$160–200 at the old ones) = 32 GB with 1.46 TB/s combined. Community reported ~50 t/s on a 35B MoE and ~20–55 t/s on a 27B depending on quant and fork. [community]
 - **Add a spare 8 GB card** (1070-class) to a single P100 for 24 GB pooled. That's my build.
 
 ## P100 vs P40 in one paragraph
