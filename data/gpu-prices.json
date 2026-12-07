@@ -118,9 +118,9 @@
       "as_of": "2026-12-07"
     },
     "v100_32": {
-      "listings": 53,
+      "listings": 54,
       "floor_delivered": 689.99,
-      "median_cheapest5": 697.89,
+      "median_cheapest5": 693.93,
       "cheapest": [
         {
           "url": "https://www.ebay.com/itm/168906667934",
@@ -133,9 +133,9 @@
           "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/820434968293",
-          "delivered": 693.93,
-          "price": 693.93,
+          "url": "https://www.ebay.com/itm/801013778890",
+          "delivered": 689.99,
+          "price": 689.99,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "United States",
@@ -143,9 +143,9 @@
           "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/287779811134",
-          "delivered": 697.89,
-          "price": 697.89,
+          "url": "https://www.ebay.com/itm/820434968293",
+          "delivered": 693.93,
+          "price": 693.93,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "United States",
