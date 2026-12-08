@@ -1,4 +1,4 @@
-# Rust Belt AI
+<h1 align="center"><img src="assets/brand/banner.jpg" alt="Rust Belt AI: heavy iron, local compute" width="100%"></h1>
 
 **Run real local AI on old enterprise hardware for roughly $200–$400, not $2,000.**
 
