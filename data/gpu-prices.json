@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "source": "eBay Buy It Now asks, US site",
   "note": "Asks plus listed delivery, not sold prices.",
   "cards": {
     "p100": {
-      "listings": 48,
-      "floor_delivered": 191.0,
+      "listings": 49,
+      "floor_delivered": 220.0,
       "median_cheapest5": 222.0,
       "cheapest": [
         {
           "url": "https://www.ebay.com/itm/920070851971",
-          "delivered": 191.0,
-          "price": 186.0,
+          "delivered": 220.0,
+          "price": 215.0,
           "shipping": 5.0,
           "condition": "Open Box",
           "ships_from": "China",
@@ -39,17 +39,17 @@
           "best_offer": true
         }
       ],
-      "as_of": "2026-12-07"
+      "as_of": "2026-12-14"
     },
     "p40": {
-      "listings": 45,
-      "floor_delivered": 275.0,
-      "median_cheapest5": 280.0,
+      "listings": 46,
+      "floor_delivered": 280.0,
+      "median_cheapest5": 289.0,
       "cheapest": [
         {
           "url": "https://www.ebay.com/itm/147665755569",
-          "delivered": 275.0,
-          "price": 275.0,
+          "delivered": 280.0,
+          "price": 280.0,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "China",
@@ -57,47 +57,47 @@
           "best_offer": true
         },
         {
-          "url": "https://www.ebay.com/itm/840163554786",
+          "url": "https://www.ebay.com/itm/397698830031",
           "delivered": 280.0,
           "price": 280.0,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "China",
           "sold": null,
-          "best_offer": false
+          "best_offer": true
         },
         {
-          "url": "https://www.ebay.com/itm/377674562629",
-          "delivered": 280.0,
-          "price": 280.0,
+          "url": "https://www.ebay.com/itm/800888019573",
+          "delivered": 289.0,
+          "price": 289.0,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "China",
           "sold": null,
-          "best_offer": false
+          "best_offer": true
         }
       ],
-      "as_of": "2026-12-07"
+      "as_of": "2026-12-14"
     },
     "v100_16": {
-      "listings": 51,
-      "floor_delivered": 289.99,
-      "median_cheapest5": 354.0,
+      "listings": 50,
+      "floor_delivered": 380.0,
+      "median_cheapest5": 390.0,
       "cheapest": [
         {
-          "url": "https://www.ebay.com/itm/801011316055",
-          "delivered": 289.99,
-          "price": 289.99,
-          "shipping": 0.0,
+          "url": "https://www.ebay.com/itm/820329469879",
+          "delivered": 380.0,
+          "price": 355.0,
+          "shipping": 25.0,
           "condition": "Pre-Owned",
-          "ships_from": "United States",
+          "ships_from": "China",
           "sold": null,
           "best_offer": true
         },
         {
           "url": "https://www.ebay.com/itm/920138124053",
-          "delivered": 349.0,
-          "price": 329.0,
+          "delivered": 386.0,
+          "price": 366.0,
           "shipping": 20.0,
           "condition": "Pre-Owned",
           "ships_from": "China",
@@ -105,27 +105,27 @@
           "best_offer": true
         },
         {
-          "url": "https://www.ebay.com/itm/267791789788",
-          "delivered": 354.0,
-          "price": 354.0,
+          "url": "https://www.ebay.com/itm/407401492573",
+          "delivered": 390.0,
+          "price": 390.0,
           "shipping": 0.0,
           "condition": "Pre-Owned",
-          "ships_from": "United States",
-          "sold": 66,
+          "ships_from": "China",
+          "sold": null,
           "best_offer": true
         }
       ],
-      "as_of": "2026-12-07"
+      "as_of": "2026-12-14"
     },
     "v100_32": {
-      "listings": 54,
-      "floor_delivered": 689.99,
-      "median_cheapest5": 693.93,
+      "listings": 51,
+      "floor_delivered": 799.0,
+      "median_cheapest5": 992.79,
       "cheapest": [
         {
-          "url": "https://www.ebay.com/itm/168906667934",
-          "delivered": 689.99,
-          "price": 689.99,
+          "url": "https://www.ebay.com/itm/366880563447",
+          "delivered": 799.0,
+          "price": 799.0,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "United States",
@@ -133,9 +133,9 @@
           "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/801013778890",
-          "delivered": 689.99,
-          "price": 689.99,
+          "url": "https://www.ebay.com/itm/336930360241",
+          "delivered": 949.95,
+          "price": 949.95,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "United States",
@@ -143,9 +143,9 @@
           "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/820434968293",
-          "delivered": 693.93,
-          "price": 693.93,
+          "url": "https://www.ebay.com/itm/237244279586",
+          "delivered": 992.79,
+          "price": 992.79,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "United States",
@@ -153,12 +153,12 @@
           "best_offer": false
         }
       ],
-      "as_of": "2026-12-07"
+      "as_of": "2026-12-14"
     },
     "gtx1070": {
-      "listings": 47,
+      "listings": 49,
       "floor_delivered": 77.0,
-      "median_cheapest5": 99.0,
+      "median_cheapest5": 99.99,
       "cheapest": [
         {
           "url": "https://www.ebay.com/itm/147369301269",
@@ -181,17 +181,17 @@
           "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/236666629928",
-          "delivered": 99.0,
-          "price": 99.0,
+          "url": "https://www.ebay.com/itm/236717649616",
+          "delivered": 99.99,
+          "price": 99.99,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "United States",
           "sold": null,
-          "best_offer": false
+          "best_offer": true
         }
       ],
-      "as_of": "2026-12-07"
+      "as_of": "2026-12-14"
     }
   }
 }
