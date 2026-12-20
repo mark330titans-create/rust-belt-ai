@@ -1,5 +1,12 @@
 # 11 — Patch stack harvest: +100% prefill on the P100, and why I didn't switch the coding seat
 
+> **Update 2026-12-20:** Gemma-4-26B-A4B, the model this chapter measures and
+> the coding seat it asks about, has been retired. A clean 8×6 re-run scored
+> 33/48 (0/6 on deploy, 1/6 on YAML) and Qwen4 took the seat; see
+> [12](12-model-shelf.md#why-gemma-4-26b-left). The patch-stack results below
+> stay valid as measurements of those builds, but the Gemma entries they name no
+> longer exist on my shelf.
+
 *Companion to [10 — Patch log: dp4a for P100](10-patches-dp4a-sm60.md), which
 covers the dp4a patch alone and left its quality check pending — this chapter
 answers that with a full codebench run.*

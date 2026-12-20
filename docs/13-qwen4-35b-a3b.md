@@ -1,5 +1,11 @@
 # 13 — Qwen4-35B-A3B on a 24 GB Pascal pool: config, context ceiling, benchmarks
 
+> **Update 2026-12-20:** the Q3_K_M file this chapter tests has been removed. The
+> `qwen4-pool` entry now serves ISTA's IQ3_XXS quant at 192k context, which tied
+> Q3_K_M on quality and gained 32k of context and 2.2 GB of VRAM; see
+> [12](12-model-shelf.md#qwen4-became-the-front-runner-by-tying-not-by-winning).
+> Everything below is a measurement of Q3_K_M and stays valid for that quant.
+
 *Everything here is **[measured]** on my machine unless labeled otherwise.
 Hardware: Tesla P100-PCIE-16GB + GTX 1070 8GB, served by llama-swap (one endpoint,
 one model loaded at a time). Single runs, temperature 0, one stream. Read the

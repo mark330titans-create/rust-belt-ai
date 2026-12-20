@@ -1,5 +1,11 @@
 # 16: Kmic-68's P100 fork: from speed A/B to the default for solo models
 
+> **Update 2026-12-20:** the fork's Gemma-4-26B and Ornith-tools entries have
+> been retired along with the Gemma-4-12B (earlier in December); the Gemma rows
+> below are historical. The fork is still what serves the remaining P100-solo
+> entries (Ornith-9B, gpt-oss-20b, Foundation-Sec). See
+> [12](12-model-shelf.md#why-gemma-4-26b-left).
+
 *Credit first: this chapter exists because of [Kmic-68](https://github.com/Kmic-68/llama.cpp) (Kaden),
 who published a heavily tuned llama.cpp fork for the Tesla P100 under the MIT license. His docs are
 unusually good: an optimization log, a build guide, a list of measurement traps, and a handoff file

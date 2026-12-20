@@ -1,5 +1,11 @@
 # 15 — Qwen4-35B-A3B: does a Q4 quant beat Q3_K_M on a 24 GB Pascal pool?
 
+> **Update 2026-12-20:** the verdict below ("Q3_K_M stays the default") is
+> superseded. A later same-session A/B put ISTA's IQ3_XXS in that seat (ties on
+> quality, +32k context, -2.2 GB VRAM) and the Q3_K_M file is gone; see
+> [12](12-model-shelf.md#qwen4-became-the-front-runner-by-tying-not-by-winning).
+> The IQ4_XS-vs-Q3_K_M comparison itself is unchanged.
+
 *Everything here is **[measured]** on my machine unless labeled otherwise.
 Hardware: Tesla P100-PCIE-16GB + GTX 1070 8GB, served by llama-swap. Same stock
 upstream llama.cpp build (`a274a39`) and the same flags as [13](13-qwen4-35b-a3b.md).
