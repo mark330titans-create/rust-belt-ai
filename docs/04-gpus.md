@@ -30,15 +30,15 @@ Prices are eBay Buy It Now asks checked on 2026-12-07, delivered where shipping 
 A script refreshes this table every week from eBay Buy It Now asks. It also writes `data/gpu-prices.json` (latest snapshot) and `data/gpu-prices-history.csv` (one row per card per week), which scripts and agents can read directly. The script is [`tools/gpu_price_watch.py`](../tools/gpu_price_watch.py).
 
 <!-- gpu-prices:start -->
-_Updated automatically, last run 2026-12-14. Asks (Buy It Now plus listed delivery), not sold prices. Multi-variant price ranges, adapter boards, parts-only and accessory listings are filtered out. Machine-readable copy: [`data/gpu-prices.json`](../data/gpu-prices.json); history: [`data/gpu-prices-history.csv`](../data/gpu-prices-history.csv)._
+_Updated automatically, last run 2026-12-21. Asks (Buy It Now plus listed delivery), not sold prices. Multi-variant price ranges, adapter boards, parts-only and accessory listings are filtered out. Machine-readable copy: [`data/gpu-prices.json`](../data/gpu-prices.json); history: [`data/gpu-prices-history.csv`](../data/gpu-prices-history.csv)._
 
 | Card | Cheapest delivered | Median of 5 cheapest | Listings | Cheapest listing |
 |---|---|---|---|---|
-| Tesla P100 16 GB (PCIe) | $220 | $222 | 49 | [Open Box, ships from China, best offer](https://www.ebay.com/itm/920070851971) |
-| Tesla P40 24 GB | $280 | $289 | 46 | [Pre-Owned, ships from China, best offer](https://www.ebay.com/itm/147665755569) |
-| Tesla V100 16 GB (PCIe) | $380 | $390 | 50 | [Pre-Owned, ships from China, best offer](https://www.ebay.com/itm/820329469879) |
-| Tesla V100 32 GB (PCIe) | $799 | $993 | 51 | [Pre-Owned, ships from United States](https://www.ebay.com/itm/366880563447) |
-| GeForce GTX 1070 8 GB | $77 | $100 | 49 | [Pre-Owned, ships from United States](https://www.ebay.com/itm/147369301269) |
+| Tesla P100 16 GB (PCIe) | $219 | $222 | 51 | [Pre-Owned, ships from China, best offer](https://www.ebay.com/itm/801053361022) |
+| Tesla P40 24 GB | $286 | $295 | 46 | [Pre-Owned, ships from China](https://www.ebay.com/itm/155827144872) |
+| Tesla V100 16 GB (PCIe) | $386 | $400 | 52 | [Pre-Owned, ships from China, best offer](https://www.ebay.com/itm/920138124053) |
+| Tesla V100 32 GB (PCIe) | $735 | $961 | 54 | [Pre-Owned, ships from United States](https://www.ebay.com/itm/198882869337) |
+| GeForce GTX 1070 8 GB | $80 | $100 | 48 | [Pre-Owned, location elsewhere](https://www.ebay.com/itm/297688831300) |
 <!-- gpu-prices:end -->
 
 ## Pick by budget
