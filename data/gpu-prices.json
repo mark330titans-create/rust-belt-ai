@@ -1,12 +1,50 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "source": "eBay Buy It Now asks, US site",
   "note": "Asks plus listed delivery, not sold prices.",
   "cards": {
+    "p40": {
+      "listings": 5,
+      "floor_delivered": 304.95,
+      "median_cheapest5": 337.99,
+      "cheapest": [
+        {
+          "url": "https://www.ebay.com/itm/318690307877",
+          "delivered": 304.95,
+          "price": 304.95,
+          "shipping": 0.0,
+          "condition": "Pre-Owned",
+          "ships_from": "China",
+          "sold": null,
+          "best_offer": false
+        },
+        {
+          "url": "https://www.ebay.com/itm/900144488663",
+          "delivered": 315.0,
+          "price": 310.0,
+          "shipping": 5.0,
+          "condition": "Open Box",
+          "ships_from": "China",
+          "sold": null,
+          "best_offer": false
+        },
+        {
+          "url": "https://www.ebay.com/itm/405968568300",
+          "delivered": 337.99,
+          "price": 318.0,
+          "shipping": 19.99,
+          "condition": "Pre-Owned",
+          "ships_from": "China",
+          "sold": null,
+          "best_offer": false
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
     "p100": {
-      "listings": 51,
+      "listings": 7,
       "floor_delivered": 219.0,
-      "median_cheapest5": 222.0,
+      "median_cheapest5": 225.6,
       "cheapest": [
         {
           "url": "https://www.ebay.com/itm/801053361022",
@@ -16,68 +54,144 @@
           "condition": "Pre-Owned",
           "ships_from": "China",
           "sold": null,
-          "best_offer": true
+          "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/377598894389",
-          "delivered": 220.0,
-          "price": 220.0,
+          "url": "https://www.ebay.com/itm/147473124373",
+          "delivered": 224.0,
+          "price": 219.0,
+          "shipping": 5.0,
+          "condition": "Pre-Owned",
+          "ships_from": "China",
+          "sold": null,
+          "best_offer": false
+        },
+        {
+          "url": "https://www.ebay.com/itm/389155608951",
+          "delivered": 225.6,
+          "price": 225.6,
           "shipping": 0.0,
           "condition": "Pre-Owned",
           "ships_from": "China",
           "sold": null,
-          "best_offer": true
+          "best_offer": false
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    "m40": {
+      "listings": 7,
+      "floor_delivered": 201.4,
+      "median_cheapest5": 212.4,
+      "cheapest": [
+        {
+          "url": "https://www.ebay.com/itm/168611480717",
+          "delivered": 201.4,
+          "price": 201.4,
+          "shipping": 0.0,
+          "condition": "Pre-Owned",
+          "ships_from": "China",
+          "sold": null,
+          "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/397698783767",
-          "delivered": 222.0,
-          "price": 222.0,
+          "url": "https://www.ebay.com/itm/404977329753",
+          "delivered": 207.99,
+          "price": 188.0,
+          "shipping": 19.99,
+          "condition": "Pre-Owned",
+          "ships_from": "China",
+          "sold": null,
+          "best_offer": false
+        },
+        {
+          "url": "https://www.ebay.com/itm/407223321074",
+          "delivered": 212.4,
+          "price": 182.4,
+          "shipping": 30.0,
+          "condition": "Pre-Owned",
+          "ships_from": "China",
+          "sold": null,
+          "best_offer": false
+        }
+      ],
+      "as_of": "2026-12-23"
+    },
+    "p4": {
+      "listings": 4,
+      "floor_delivered": 105.62,
+      "median_cheapest5": 122.49,
+      "cheapest": [
+        {
+          "url": "https://www.ebay.com/itm/389155587813",
+          "delivered": 105.62,
+          "price": 105.62,
           "shipping": 0.0,
           "condition": "Open Box",
           "ships_from": "China",
           "sold": null,
-          "best_offer": true
-        }
-      ],
-      "as_of": "2026-12-21"
-    },
-    "p40": {
-      "listings": 46,
-      "floor_delivered": 285.88,
-      "median_cheapest5": 295.0,
-      "cheapest": [
-        {
-          "url": "https://www.ebay.com/itm/155827144872",
-          "delivered": 285.88,
-          "price": 285.88,
-          "shipping": 0.0,
-          "condition": "Pre-Owned",
-          "ships_from": "China",
-          "sold": 7,
           "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/307326067281",
-          "delivered": 294.99,
-          "price": 294.99,
-          "shipping": 0.0,
-          "condition": "Pre-Owned",
+          "url": "https://www.ebay.com/itm/404330222199",
+          "delivered": 114.98,
+          "price": 104.98,
+          "shipping": 10.0,
+          "condition": "Open Box",
           "ships_from": "China",
           "sold": null,
-          "best_offer": true
+          "best_offer": false
         },
         {
-          "url": "https://www.ebay.com/itm/366730628323",
-          "delivered": 295.0,
-          "price": 295.0,
-          "shipping": 0.0,
-          "condition": "Pre-Owned",
+          "url": "https://www.ebay.com/itm/314230180677",
+          "delivered": 129.99,
+          "price": 124.99,
+          "shipping": 5.0,
+          "condition": "Open Box",
           "ships_from": "China",
           "sold": null,
-          "best_offer": true
+          "best_offer": false
         }
       ],
-      "as_of": "2026-12-21"
+      "as_of": "2026-12-23"
+    },
+    "t4": {
+      "listings": 9,
+      "floor_delivered": 462.0,
+      "median_cheapest5": 478.88,
+      "cheapest": [
+        {
+          "url": "https://www.ebay.com/itm/147710288334",
+          "delivered": 462.0,
+          "price": 450.0,
+          "shipping": 12.0,
+          "condition": "Pre-Owned",
+          "ships_from": "United States",
+          "sold": null,
+          "best_offer": false
+        },
+        {
+          "url": "https://www.ebay.com/itm/407438031053",
+          "delivered": 478.38,
+          "price": 460.0,
+          "shipping": 18.38,
+          "condition": "Pre-Owned",
+          "ships_from": "United States",
+          "sold": null,
+          "best_offer": false
+        },
+        {
+          "url": "https://www.ebay.com/itm/840184811085",
+          "delivered": 478.88,
+          "price": 478.88,
+          "shipping": 0.0,
+          "condition": "Brand New",
+          "ships_from": "China",
+          "sold": null,
+          "best_offer": false
+        }
+      ],
+      "as_of": "2026-12-23"
     },
     "v100_16": {
       "listings": 52,
