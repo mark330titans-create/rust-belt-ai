@@ -75,6 +75,36 @@ CARDS = {
         require=r"1070", min_price=40, max_price=400,
         exclude=COMMON_EXCLUDE + r"|1070\s?ti|1080|1060|1660|\blot\b|\bx\s?[2-9]\b|\bqty\b",
     ),
+    "m40": dict(
+        label="Tesla M40 24 GB",
+        query="Tesla M40 24GB -SXM2 -adapter -water -cooler -K80 -P100 -P40 -P4 -M4000",
+        require=r"m40", min_price=50, max_price=400,
+        exclude=COMMON_EXCLUDE + r"|p100|p40|\bk80\b|\bp4\b|t4|v100|a100|m4000|m4\b",
+    ),
+    "m4": dict(
+        label="Tesla M4 8 GB",
+        query="Tesla M4 8GB -M4000 -M40 -adapter -water -cooler",
+        require=r"\bm4\b", min_price=30, max_price=250,
+        exclude=COMMON_EXCLUDE + r"|m40|m4000|\bk80\b|\bp4\b|t4|p100|p40|v100",
+    ),
+    "p4": dict(
+        label="Tesla P4 8 GB",
+        query="Tesla P4 8GB -P4000 -P40 -P100 -adapter -water -cooler",
+        require=r"\bp4\b", min_price=30, max_price=300,
+        exclude=COMMON_EXCLUDE + r"|p40|p100|p4000|t4|\bk80\b|m40|m4\b|v100",
+    ),
+    "t4": dict(
+        label="Tesla T4 16 GB",
+        query="Tesla T4 16GB -adapter -water -cooler -P4 -P40 -P100",
+        require=r"t4", min_price=60, max_price=600,
+        exclude=COMMON_EXCLUDE + r"|\bp4\b|p40|p100|\bk80\b|m40|m4\b|v100",
+    ),
+    "p5000": dict(
+        label="Quadro P5000 16 GB",
+        query="Quadro P5000 16GB -adapter -water -cooler -P4000 -P40 -P100",
+        require=r"p5000", min_price=100, max_price=700,
+        exclude=COMMON_EXCLUDE + r"|p4000|p40|p100|t4|v100|\bk80\b|m40|m4\b",
+    ),
 }
 
 ITEM_RE = re.compile(r"\[([^\]]+)\]\(https?://www\.ebay\.com/itm/(\d{9,15})[^)]*\)(.*)")
