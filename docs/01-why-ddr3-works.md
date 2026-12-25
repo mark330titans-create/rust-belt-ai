@@ -6,7 +6,7 @@ Token generation reads (roughly) every active weight once per token. Speed is th
 
 | Memory the weights live in | Typical bandwidth | Notes |
 |---|---|---|
-| **Tesla P100 HBM2** | ~730 GB/s theoretical, **~300 GB/s practical** for quantized models [community] | The reason a $80 card punches way above its price |
+| **Tesla P100 HBM2** | ~730 GB/s theoretical, **~300 GB/s practical** for quantized models [community] | The reason a ~$220 card (I paid ~$80) punches way above its price |
 | Tesla P40 GDDR5 | ~350–400 GB/s | 24 GB, but slow compute |
 | GTX 1070 GDDR5 | ~256 GB/s | Fine as a second card |
 | Quad-channel DDR4-2400 (CPU) | ~77 GB/s theoretical, 40–65% achieved | [community] |

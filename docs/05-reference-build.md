@@ -15,7 +15,7 @@ The machine this guide is based on. Everything here was done on real hardware be
 | Shroud + 80 mm fan for the P100 | | ~$20–40 |
 | Spare 512 GB SSD for models; HDD for backups | Model load matters: 18 GB ≈ 35 s SSD vs ≈ 3 min HDD | owned |
 
-**Total out-of-pocket: roughly $210–270.**
+**Total out-of-pocket: roughly $210–270**, at what I paid around September 2026. The P100 is now ~$220, so the same parts come to about $345–375.
 
 ## Physical layout
 

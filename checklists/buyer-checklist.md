@@ -38,7 +38,7 @@ Copy this, fill it in per listing.
 ## GPU
 - [ ] Return window long enough to run a 30-minute thermal test
 - [ ] Not "for parts / untested"
-- [ ] Price within band ($75–100 P100; verify live)
+- [ ] Price within band (P100: ~$220–250 as of 2026-12-23; check the [live table](../docs/04-gpus.md#live-prices-updated-weekly))
 - [ ] Driver plan: 580.x pinned; CUDA 12.x
 
 ## Total cost

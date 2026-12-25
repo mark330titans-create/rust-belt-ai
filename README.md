@@ -1,18 +1,18 @@
 <h1 align="center"><img src="assets/brand/banner.jpg" alt="Rust Belt AI: heavy iron, local compute" width="100%"></h1>
 
-**Run real local AI on old enterprise hardware for roughly $200–$400, not $2,000.**
+**Run real local AI on old enterprise hardware for roughly $350–$550 at December 2026 prices, not $2,000.** (My own build cost about $210–270 in September, before the P100 went up.)
 
 A field guide to building inference machines from DDR3-era workstations and servers (HP Z-series, Dell Precision/PowerEdge, Supermicro X9, X79 boards) plus cheap datacenter GPUs (Tesla P100, P40, V100, M40). Written from a real build, with the mistakes left in.
 
-> **Status:** v0.1 draft. Prices and benchmarks are dated snapshots (Aug–Nov 2026). Every claim carries a confidence label: **[measured]** = I ran it on my own bench, **[community]** = reported by someone else, single source, **[unverified]** = plausible, check before relying on it.
+> **Status:** v0.1 draft. Prices and benchmarks are dated snapshots (Aug–Dec 2026). Every claim carries a confidence label: **[measured]** = I ran it on my own bench, **[community]** = reported by someone else, single source, **[unverified]** = plausible, check before relying on it.
 
 ---
 
 ## The thesis in five lines
 
 1. **For inference, the GPU does the work. The CPU and RAM generation barely matter** as long as the whole model fits in VRAM. A 12-year-old DDR3 Xeon can host a modern GPU just fine.
-2. **VRAM per dollar is the only spec that matters.** A Tesla P100 (16 GB HBM2) costs ~$75–100. Nothing new comes close.
-3. **Mixture-of-Experts (MoE) models are the cheat code.** A 35B-parameter MoE with ~3B active parameters ran at **~40–46 tokens/sec** on a ~$200 pooled-GPU rig. A dense 27B on the same rig managed ~10.
+2. **VRAM per dollar is the only spec that matters.** A Tesla P100 (16 GB HBM2) costs ~$220–250 used as of 2026-12-23, up from ~$75–100 in September. Nothing new comes close. Check the [live price table](docs/04-gpus.md#live-prices-updated-weekly) before you buy.
+3. **Mixture-of-Experts (MoE) models are the cheat code.** A 35B-parameter MoE with ~3B active parameters ran at **~40–46 tokens/sec** on a pooled-GPU rig that cost me ~$210–270. A dense 27B on the same rig managed ~10.
 4. **The traps are not about speed, they are about whether the machine boots at all**: Above-4G decoding, ECC vs. non-ECC RAM, proprietary power connectors, no video output, passive-card cooling. Most of this repo is a map of those traps.
 5. **Be honest about the ceiling.** This rig is a great private assistant, RAG backend, and small-task agent. It is *not* a replacement for a frontier cloud model on multi-file coding work. See [honest limits](docs/07-models-and-benchmarks.md#honest-limits).
 
@@ -40,9 +40,9 @@ Suggested prompt:
 
 | Budget | Build | What you get |
 |---|---|---|
-| **~$150–200** | Used HP Z420/Z620-class workstation + **1× Tesla P100 16 GB** + a cheap display card + fan shroud | 16 GB VRAM. 7–14B dense models at 30–60 t/s, small MoE models fit. |
-| **~$250–350** | Same host + **P100 16 GB + a spare 8 GB card** (GTX 1070-class) | 24 GB pooled. **30–35B MoE models at ~40–46 t/s.** This is the sweet spot and what I run. |
-| **~$400–600** | Dell R720/T620/Supermicro X9 + **2× P100** or **1× P40 24 GB** + a pile of cheap ECC RAM | 32 GB (2× P100) or 24 GB single-card. Room for bigger MoE and long context. Louder, hungrier. |
+| **~$375–475** | Used HP Z420/Z620-class workstation + **1× Tesla P100 16 GB** + a cheap display card + fan shroud | 16 GB VRAM. 7–14B dense models at 30–60 t/s, small MoE models fit. |
+| **~$350–380** if you already own the 8 GB card and a PSU, **~$475–550** if you don't | Same host + **P100 16 GB + a spare 8 GB card** (GTX 1070-class) | 24 GB pooled. **30–35B MoE models at ~40–46 t/s.** This is the sweet spot and what I run. |
+| **~$400–650** | Dell R720/T620/Supermicro X9 + **2× P100** or **1× P40 24 GB** + a pile of cheap ECC RAM | 32 GB (2× P100) or 24 GB single-card. Room for bigger MoE and long context. Louder, hungrier. |
 | **Not worth it** | CPU-only DDR3 inference of anything above ~4B dense | 1–3 t/s on big models. Fine for tiny always-on tasks only. |
 
 Details: [candidate hardware](docs/03-candidate-hardware.md) · [GPUs](docs/04-gpus.md) · [my build](docs/05-reference-build.md) · [setup guide](docs/06-setup-guide.md).
