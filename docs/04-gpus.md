@@ -8,7 +8,7 @@ Prices are eBay Buy It Now asks checked on 2026-12-07, delivered where shipping 
 
 | Card | VRAM | Bandwidth | Compute notes | Price (used) | Idle | Notes |
 |---|---|---|---|---|---|---|
-| **Tesla P100 16 GB** | 16 GB HBM2 | ~730 GB/s (≈300 practical) | sm_60, fast FP16, **no tensor cores, no DP4A** | **~$190–250** (was $75–100) | n/a | Best $/GB-bandwidth. **Needs a patched llama.cpp build.** Passive: no fan, needs a shroud or blower |
+| **Tesla P100 16 GB** | 16 GB HBM2 | ~730 GB/s (≈300 practical) | sm_60, fast FP16, **no tensor cores, no DP4A** | **~$220–250** (12-23; was $75–100) | n/a | Best $/GB-bandwidth. **Needs a patched llama.cpp build.** Passive: no fan, needs a shroud or blower |
 | Tesla P40 24 GB | 24 GB GDDR5 | ~350–400 GB/s | sm_61, ~11 TFLOPS, no fast FP16 | ~$275–290 | 8–9 W | More VRAM, slower. Bigger BAR (24 GB). Titan Xp / P6000 silicon |
 | Tesla V100 PCIe 16 GB | 16 GB HBM2 | 900 GB/s | **Tensor cores**, sm_70 | ~$290 (one clean listing found) | 40–45 W | ~7× faster prefill than P100; now only ~1.3× the P100 price; ~2.5–3× P40 in compute |
 | V100 32 GB | 32 GB HBM2 | 900 GB/s | Tensor cores | ~$690–700 (V100S PCIe, US sellers) | | Premium pick. The only listings I found were V100S from sellers with no feedback, so treat the number as thin |

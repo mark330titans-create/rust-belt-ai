@@ -92,4 +92,6 @@ DDR4 predicts nothing about 4G decoding, but a **bundled** DDR4 box can cost the
 | Fan shroud / fan for passive card | $20–40 |
 | **Out-of-pocket total** | **≈ $210–270** |
 
-Used-card pricing check: a community thread confirmed P100s at **$75–100** each from multiple buyers, with total cost per card including cooling and adapters at $100–140. [community, 2026-09]
+That is what I paid around September 2026. The P100 is now ~$220, so the same parts come to about $345–375.
+
+September pricing check, now out of date: a community thread confirmed P100s at **$75–100** each from multiple buyers, with total cost per card including cooling and adapters at $100–140. [community, 2026-09]

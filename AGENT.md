@@ -46,9 +46,11 @@ Wants cheap big RAM (MoE offload, >24 GB models)?
 Wants an open frame with standard parts?
   └─ yes → Supermicro X9DRi/X9DAi + ATX PSU + fan shroud.
 Pick the GPU:
-  ≤ $100 → P100 16GB (patched llama.cpp) + 8GB spare card for 24GB pooled
+  ~$220–250 → P100 16GB (patched llama.cpp) + 8GB spare card for 24GB pooled
+  less than that → see "Pick by budget" in docs/04-gpus.md
   want 24GB single card, no patches → P40
-  want faster prefill, budget $250 → V100 16GB
+  want faster prefill, budget ~$400 → V100 16GB
+  (prices as of 2026-12-23; check data/gpu-prices.json for the latest)
   multi-GPU → verify slots, PSU, riser cables first
 ```
 
